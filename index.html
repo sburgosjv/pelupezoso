@@ -252,7 +252,7 @@ async function boot(){
       return showError(e.code === "auth/operation-not-allowed" ? "Falta activar el acceso anónimo" : "No se pudo conectar",
         e.code === "auth/operation-not-allowed" ? "Actívalo en Firebase → Authentication → Método de acceso → Anónimo." : "Revisa tu conexión y vuelve a abrir la app."); }
     const h = location.hash.slice(1);
-    if(/^[A-Za-z0-9]{20,40}$/.test(h)){ LS.set("nd-code", h); history.replaceState(null, "", location.pathname); }
+    if(/^[A-Za-z0-9]{20,40}$/.test(h)){ S.fromLink = true; LS.set("nd-code", h); history.replaceState(null, "", location.pathname); }
     const code = LS.get("nd-code", null);
     if(!code) return screenCreate();
     S.store = CloudStore(code);
@@ -263,7 +263,7 @@ async function boot(){
 
 function listen(){
   unsubs.forEach(f => f()); unsubs = [];
-  unsubs.push(S.store.on("config", v => { S.cfg = v; if(!v){ return S.store.mode === "demo" ? screenCreate() : showError("No encontramos su espacio", "El link de invitación no es válido. Pídele a tu pareja que te lo mande de nuevo desde Ajustes."); } render(); }));
+  unsubs.push(S.store.on("config", v => { S.cfg = v; if(!v){ if(S.store.mode !== "demo" && !S.fromLink){ LS.set("nd-code", null); return screenCreate(); } return S.store.mode === "demo" ? screenCreate() : showError("No encontramos su espacio", "El link de invitación no es válido. Pídele a tu pareja que te lo mande de nuevo desde Ajustes."); } render(); }));
   unsubs.push(S.store.on("days", v => { S.days = v || {}; render(); }, 60));
   unsubs.push(S.store.on("todos", v => { S.todos = v || {}; render(); }));
 }
