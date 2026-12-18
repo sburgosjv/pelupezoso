@@ -53,7 +53,7 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
 .btn.soft{background:var(--line);color:var(--ink)}
 .btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-input[type=text],input[type=number],input[type=date]{width:100%;font-size:16px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text],input[type=number],input[type=date],input[type=time]{width:100%;font-size:16px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 </style>
 <header class="top"><div class="wrap" id="hdr"></div></header>
 <main><div class="wrap" id="app"><div class="card"><p>Cargando…</p></div></div></main>
@@ -119,6 +119,16 @@ label.f input{margin-top:4px}
 .tabs button{border:0;background:none;min-height:54px;display:grid;justify-items:center;gap:2px;font-weight:800;font-size:12px;color:var(--mute);border-radius:14px}
 .tabs button[aria-current=page]{color:var(--ink);background:var(--bg)}
 .tabs svg{width:24px;height:24px}
+.termo .st{display:flex;align-items:center;gap:12px;margin-top:14px}
+.termo .lamp{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--bg);color:var(--mute)}
+.termo.on .lamp{background:color-mix(in srgb,var(--honey) 30%,transparent);color:#d98a00;box-shadow:0 0 0 6px color-mix(in srgb,var(--honey) 16%,transparent)}
+.termo.ready .lamp{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 14%,transparent)}
+.termo .lamp svg{width:26px;height:26px}
+.termo .big{font:600 26px Fredoka,sans-serif;line-height:1.1}
+.termo .sub{color:var(--mute);font-size:14px;font-weight:700}
+.termo .bar i{background:var(--honey)}.termo.ready .bar i{background:var(--ok)}
+.termo .info{margin-top:10px;font-size:15px;line-height:1.55}
+.termo .btn.go{width:100%;min-height:52px;font-size:17px;background:var(--honey);color:#1f2433;margin-top:12px}
 .bal{margin-top:16px;background:rgba(255,255,255,.1);border-radius:20px;padding:16px;text-align:center}
 .bal small{display:block;color:#c9d2ea;font-weight:700;font-size:14px}
 .bal b{display:block;font:600 42px Fredoka,sans-serif;line-height:1.15;margin-top:2px}
@@ -200,7 +210,7 @@ const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate()
 const keyDate = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d); };
 const addDays = (k,n) => { const d = keyDate(k); d.setDate(d.getDate()+n); return dayKey(d); };
 const today = () => dayKey(new Date());
-const hhmm = ts => ts ? new Date(ts).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"}) : "";
+const hhmm = ts => ts ? new Date(ts).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}) : "";
 const liters = ml => (ml/1000).toLocaleString("es-CL",{minimumFractionDigits:1,maximumFractionDigits:2});
 const other = w => w === "a" ? "b" : "a";
 function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2400); }
@@ -214,6 +224,7 @@ const ICON = {
   star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
   book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16"/>',
   bed: '<path d="M3 18v-8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
+  flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.4.9 2.2 1.8 2.5C10.3 8.5 10.5 5.5 12 3z"/>',
   coin: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.4-2.5-1.2M12 6.5V8m0 8v1.5"/>',
   swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
   pill: '<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M10 7.5l4.5 6.5"/>'
@@ -263,7 +274,7 @@ function CloudStore(code){
 const err = e => { console.warn(e); toast("No se pudo guardar. ¿Tienes internet?"); };
 
 // ==================== Estado ====================
-const S = { store: null, cfg: undefined, days: {}, todos: {}, gastos: {}, me: null, view: "hoy", date: today(), wasFull: null,
+const S = { store: null, cfg: undefined, days: {}, todos: {}, gastos: {}, termo: null, ttOpen: false, me: null, view: "hoy", date: today(), wasFull: null,
   gf: { open:false, kind:"g", edit:null, desc:"", amt:"", date:"", payer:null, split:"50", pct:"50", sel:null, cdel:null, show:30 } };
 let unsubs = [];
 const D = (k = S.date) => S.days[k] || {};
@@ -295,6 +306,7 @@ function listen(){
   unsubs.push(S.store.on("days", v => { S.days = v || {}; render(); }, 60));
   unsubs.push(S.store.on("todos", v => { S.todos = v || {}; render(); }));
   unsubs.push(S.store.on("gastos", v => { S.gastos = v || {}; render(); }));
+  unsubs.push(S.store.on("termo", v => { S.termo = v || null; render(); }));
 }
 
 // ==================== Pantallas de inicio ====================
@@ -388,6 +400,31 @@ function glass(w){
     <rect x="0" y="${y}" width="96" height="120" fill="var(--water)" clip-path="url(#gc)"/>
     <path d="M14 12h68l-8 100H22z" fill="none" stroke="var(--water)" stroke-width="4" stroke-linejoin="round"/></svg>`;
 }
+
+// ==================== Termo (calefón de agua) ====================
+// termo = { on: true/false, at: cuándo se prendió, by: quién, off: cuándo se apagó, offBy: quién }
+const termoH = () => { const h = Number(S.cfg && S.cfg.termoH); return h >= 0.5 && h <= 12 ? h : 3; };
+const dur = ms => { const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r} min` : `${h} h`) : `${r} min`; };
+function whenLabel(ts){ const k = dayKey(new Date(ts)); return (k === today() ? "" : k === addDays(today(), -1) ? "ayer " : dayLabel(k) + ", ") + hhmm(ts); }
+function termoCard(){
+  const n = S.cfg.names, t = S.termo, now = Date.now(), on = !!(t && t.on && t.at);
+  const need = termoH() * 3600000, el = on ? now - t.at : 0, ready = on && el >= need, left = Math.max(0, need - el);
+  const hLbl = termoH().toLocaleString("es-CL", { maximumFractionDigits: 1 }) + " h";
+  const main = on
+    ? `<div class="big">Encendido</div><div class="sub">Se prendió a las ${esc(whenLabel(t.at))}${t.by ? " · " + esc(n[t.by] || "") : ""}</div>`
+    : `<div class="big">Apagado</div><div class="sub">${t && t.off ? "Se apagó a las " + esc(whenLabel(t.off)) + (t.offBy ? " · " + esc(n[t.offBy] || "") : "") : "Aún no lo han prendido"}</div>`;
+  const info = on ? `<div class="info">${ready
+      ? `<b>¡Ya está listo!</b> Lleva ${esc(dur(el))} prendido.`
+      : `Lleva <b>${esc(dur(el))}</b> prendido. Faltan <b>${esc(dur(left))}</b>: estará listo a las <b>${esc(hhmm(t.at + need))}</b>`}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, el / need * 100)}%"></i></div>` : "";
+  const tt = S.ttOpen && on ? `<form class="addf" id="ftt" style="margin-top:12px"><input type="time" id="tttime" value="${esc(new Date(t.at).toTimeString().slice(0,5))}" aria-label="Hora en que se prendió"><button class="btn sm">Guardar hora</button></form>` : "";
+  const btns = on
+    ? `<div class="row"><button class="btn soft sm" id="toff">Apagar termo</button><button class="btn soft sm" id="ttfix">${S.ttOpen ? "Cancelar" : "Corregir hora"}</button></div>${tt}`
+    : `<button class="btn go" id="ton">Prender termo ahora</button><p class="muted" style="font-size:13px;margin:8px 0 0">Necesita unas ${hLbl} para calentar el agua.</p>`;
+  return `<section class="card termo ${on ? (ready ? "on ready" : "on") : ""}"><h2>${icon("flame")}Termo del agua<span class="tag">Lo ven los dos</span></h2>
+    <div class="st"><span class="lamp">${icon("flame")}</span><div>${main}</div></div>${info}${btns}</section>`;
+}
+
 function viewHoy(){
   const me = S.me, ot = other(me), n = S.cfg.names, dog = S.cfg.dog || "Osito";
   const notJoined = S.store.mode === "nube" && !(S.cfg.joined || {})[ot];
@@ -402,6 +439,7 @@ function viewHoy(){
   const anyDone = td.some(t => t.done);
   return `${S.store.mode === "demo" ? `<div class="banner"><b>Modo prueba</b>Todo se guarda solo en este celular. Cuando la subas a GitHub, se sincroniza con el de tu pareja.</div>` : ""}
   ${notJoined ? `<div class="banner"><b>${esc(n[ot])} todavía no entra</b>Mándale su link de invitación desde Ajustes.<div class="row"><button class="btn sm" data-go="ajustes">Invitar</button></div></div>` : ""}
+  ${termoCard()}
   <section class="card"><h2>${icon("drop","var(--water)")}Tu agua<span class="tag">Meta ${liters(goal(me))} L</span></h2>
     <div class="water">${glass(me)}<div><div class="big">${liters(water(me))} <small>de ${liters(goal(me))} L</small></div>
       <div class="wbtns"><button data-ml="250">+ vaso</button><button data-ml="500">+ botella</button><button data-ml="-250" aria-label="Quitar un vaso">− vaso</button></div>
@@ -456,6 +494,8 @@ function viewAjustes(){
   <section class="card"><h2>Metas de agua (litros)</h2>
     <label class="f">${esc(n.a)}<input type="number" id="cfg-wa" min="0.5" max="6" step="0.25" inputmode="decimal" value="${goal("a")/1000}"></label>
     <label class="f">${esc(n.b)}<input type="number" id="cfg-wb" min="0.5" max="6" step="0.25" inputmode="decimal" value="${goal("b")/1000}"></label></section>
+  <section class="card"><h2>Termo del agua</h2>
+    <label class="f">Horas que necesita para calentar<input type="number" id="cfg-th" min="0.5" max="12" step="0.5" inputmode="decimal" value="${termoH()}"></label></section>
   ${listEditor("Hábitos de " + esc(n[S.me]) + " (tú)", "habits/" + S.me, habitsOf(S.me), w2c(S.me))}
   ${listEditor("Hábitos de " + esc(n[other(S.me)]), "habits/" + other(S.me), habitsOf(other(S.me)), w2c(other(S.me)))}
   ${listEditor("Tareas de " + esc(S.cfg.dog||"Osito"), "osito", dogTasks(), "var(--dog)")}
@@ -475,6 +515,12 @@ function viewAjustes(){
 function wire(){
   const st = S.store, k = S.date, me = S.me;
   if(S.view === "gastos") wireGastos();
+  if($("ton")) $("ton").onclick = () => { st.set("termo", { on: true, at: st.now(), by: me }); S.ttOpen = false; toast("Termo prendido. Te mostramos cuándo estará listo."); };
+  if($("toff")) $("toff").onclick = () => { const t = S.termo || {}; st.set("termo", { on: false, at: t.at || null, by: t.by || null, off: st.now(), offBy: me }); S.ttOpen = false; toast("Termo apagado"); };
+  if($("ttfix")) $("ttfix").onclick = () => { S.ttOpen = !S.ttOpen; render(); };
+  if($("ftt")) $("ftt").onsubmit = e => { e.preventDefault(); const v = $("tttime").value; if(!/^\d{2}:\d{2}$/.test(v)) return;
+    const [h, m] = v.split(":").map(Number), d = new Date(); d.setHours(h, m, 0, 0); if(d.getTime() > Date.now()) d.setDate(d.getDate() - 1);
+    const t = S.termo || {}; st.set("termo", { on: true, at: d.getTime(), by: t.by || me }); S.ttOpen = false; toast("Hora corregida"); };
   $("app").querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   $("app").querySelectorAll("[data-ml]").forEach(b => b.onclick = () => {
     const v = Math.max(0, Math.min(8000, water(me) + Number(b.dataset.ml)));
@@ -498,6 +544,7 @@ function wire(){
   // ajustes
   const saveText = (id, path, def) => { const el = $(id); if(el) el.onchange = () => { const v = el.value.trim() || def; st.set("config/" + path, v.slice(0,20)); toast("Guardado"); }; };
   saveText("cfg-na", "names/a", "Yo"); saveText("cfg-nb", "names/b", "Pareja"); saveText("cfg-dog", "dog", "Osito");
+  if($("cfg-th")) $("cfg-th").onchange = () => { const v = Math.max(0.5, Math.min(12, parseFloat(String($("cfg-th").value).replace(",", ".")) || 3)); st.set("config/termoH", v); toast("Guardado"); };
   ["a","b"].forEach(w => { const el = $("cfg-w" + w); if(el) el.onchange = () => { const v = Math.round(Math.max(0.5, Math.min(6, parseFloat(String(el.value).replace(",", ".")) || 2.5)) * 1000);
     st.set("config/water/" + w, v); toast("Meta guardada"); }; });
   const listAt = p => { const parts = p.split("/"); let o = S.cfg; for(const x of parts) o = (o || {})[x]; return arr(o); };
@@ -672,8 +719,12 @@ function confetti(){
   requestAnimationFrame(loop);
 }
 
+setInterval(() => { const a = document.activeElement;
+  if(S.cfg && S.me && S.view === "hoy" && S.termo && S.termo.on && !document.hidden && !(a && a.tagName === "INPUT")) render(); }, 30000);
+
 // al volver a la app después de medianoche, pasar al día nuevo
-document.addEventListener("visibilitychange", () => { if(!document.hidden && S.cfg && S.date !== today() && S.date === addDays(today(), -1)){ S.date = today(); S.wasFull = null; render(); } });
+document.addEventListener("visibilitychange", () => { if(!document.hidden && S.cfg && S.me && S.view === "hoy" && S.termo && S.termo.on) render();
+  if(!document.hidden && S.cfg && S.date !== today() && S.date === addDays(today(), -1)){ S.date = today(); S.wasFull = null; render(); } });
 
 // app instalable (solo fuera de Claude)
 if("serviceWorker" in navigator && location.protocol === "https:" && !/claude\.(ai|site)$|claudeusercontent/.test(location.hostname)){
