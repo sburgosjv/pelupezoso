@@ -310,6 +310,11 @@ function listen(){
 }
 
 // ==================== Pantallas de inicio ====================
+function joinSpace(txt){
+  const t = String(txt || "").trim(), m = t.match(/#([A-Za-z0-9]{20,40})\s*$/) || t.match(/^([A-Za-z0-9]{20,40})$/);
+  if(!m){ toast("Ese link no parece válido. Pídele a tu pareja que te lo mande de nuevo."); return; }
+  LS.set("nd-code", m[1]); toast("Entrando a su espacio…"); setTimeout(() => { location.hash = ""; location.reload(); }, 400);
+}
 function screenCreate(){
   $("tabs").hidden = true;
   $("hdr").innerHTML = `<h1 style="font-size:30px">PELUPEZOSO</h1><p style="margin:6px 0 0;color:#c9d2ea">Sus hábitos, el agua, los pendientes y los cuidados de ${esc(DEFAULTS.dog)}, en un solo lugar.</p>`;
@@ -321,8 +326,12 @@ function screenCreate(){
       <label class="f">El nombre de tu pareja<input type="text" id="nb" maxlength="20" required placeholder="Ej: Cata"></label>
       <label class="f">Su perro<input type="text" id="nd" maxlength="20" value="${esc(DEFAULTS.dog)}"></label>
       <div class="row"><button class="btn" style="width:100%">Crear nuestro espacio</button></div>
-      ${S.store && S.store.mode === "demo" ? "" : `<p class="muted" style="font-size:14px">¿Te invitaron? No crees uno nuevo: abre el link que te mandaron.</p>`}
-    </form>`;
+    </form>
+    ${S.store && S.store.mode === "demo" ? "" : `<form class="card" id="fj"><h2>¿Tu pareja ya creó el espacio?</h2>
+      <p class="muted" style="font-size:14px;margin:6px 0 0">No crees uno nuevo. Pega aquí el link de invitación que te mandó (o el código del final) y entras a su mismo espacio.</p>
+      <label class="f">Link de invitación<input type="text" id="jlink" placeholder="https://…/pelupezoso/#…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <div class="row"><button class="btn soft" style="width:100%">Entrar a su espacio</button></div></form>`}`;
+  if($("fj")) $("fj").onsubmit = e => { e.preventDefault(); joinSpace($("jlink").value); };
   $("fc").onsubmit = async e => {
     e.preventDefault();
     const cfg = { names: { a: $("na").value.trim() || "Yo", b: $("nb").value.trim() || "Pareja" }, dog: $("nd").value.trim() || "Osito",
@@ -504,6 +513,10 @@ function viewAjustes(){
       <p style="overflow-wrap:anywhere;font-size:14px"><b>${esc(link)}</b></p>
       <div class="row"><button class="btn sm" id="cpy">Copiar link</button><a class="btn soft sm" style="text-decoration:none;display:inline-flex;align-items:center" href="https://wa.me/?text=${encodeURIComponent("Entra a PELUPEZOSO: " + link)}" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>`
       : `<p class="muted" style="font-size:14px">En modo prueba no hay invitación: los datos viven solo en este celular. Puedes cambiar de persona abajo para probar cómo lo ve tu pareja.</p>`}</section>
+  ${S.store.mode === "nube" ? `<section class="card"><h2>Espacio compartido</h2>
+    <p class="muted" style="font-size:14px;margin:6px 0 0">Código de este espacio: <b style="color:var(--ink);font-size:17px;letter-spacing:1px">${esc(S.store.code.slice(-6))}</b><br>Tienen que ver <b>el mismo código</b> en los dos celulares. Si es distinto, no están en el mismo espacio y no verán lo que marca el otro.</p>
+    <label class="f">¿Es distinto? Pega aquí el link de invitación<input type="text" id="jlink2" placeholder="https://…/pelupezoso/#…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="row"><button class="btn soft sm" id="jgo2">Cambiar a ese espacio</button></div></section>` : ""}
   <section class="card"><h2>Este celular</h2><p class="muted" style="font-size:14px">Aquí entra como <b>${esc(n[S.me])}</b>.</p>
     <div class="row"><button class="btn soft sm" id="swap">Cambiar a ${esc(n[other(S.me)])}</button>${S.store.mode==="demo"?`<button class="btn soft sm" id="rst">Borrar datos de prueba</button>`:""}</div></section>
   <section class="card"><h2>Instalarla como app</h2>
@@ -552,6 +565,7 @@ function wire(){
   $("app").querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const [p, i] = b.dataset.up.split("|"); const l = listAt(p), j = +i; if(j < 1) return; [l[j-1], l[j]] = [l[j], l[j-1]]; st.set("config/" + p, l); });
   $("app").querySelectorAll("[data-add]").forEach(f => f.onsubmit = e => { e.preventDefault(); const inp = f.querySelector("input"); const t = inp.value.trim(); if(!t) return;
     const p = f.dataset.add, l = listAt(p); l.push({ id: uid(5), t: t.slice(0,40), i: guessIcon(t, p) }); inp.value = ""; st.set("config/" + p, l); toast("Agregado"); });
+  if($("jgo2")) $("jgo2").onclick = () => joinSpace($("jlink2").value);
   if($("cpy")) $("cpy").onclick = async () => { try{ await navigator.clipboard.writeText(location.origin + location.pathname + "#" + st.code); toast("Link copiado"); }catch(e){ toast("Mantén apretado el link para copiarlo"); } };
   if($("swap")) $("swap").onclick = () => { S.me = other(S.me); LS.set("nd-me-" + (st.code || "demo"), S.me); st.set("config/joined/" + S.me, true); S.wasFull = null; toast("Ahora eres " + S.cfg.names[S.me]); render(); };
   if($("rst")) $("rst").onclick = () => { if($("rst").dataset.sure){ LS.set("nd-me-demo", null); S.me = null; st.reset(); return; } $("rst").dataset.sure = 1; $("rst").textContent = "Toca otra vez para borrar todo"; };
