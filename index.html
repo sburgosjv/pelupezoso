@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PELUPEZOSO</title>
-<meta name="claude:search" content="App para una pareja con el cuidado del perro (paseos y comidas), el termo del agua caliente, un calendario de planes e hitos con historial, pendientes de la casa y gastos compartidos con el saldo de quién le debe a quién. Opcionalmente hábitos diarios con rachas. Diseño móvil con barra inferior y un perrito ilustrado.">
+<meta name="claude:search" content="App para una pareja con el cuidado del perro (paseos y comidas), el termo del agua caliente, un calendario de planes e hitos con historial, el registro de comidas en casa y quién cocinó, pendientes de la casa y gastos compartidos con el saldo de quién le debe a quién. Opcionalmente hábitos diarios con rachas. Diseño móvil con barra inferior y un perrito ilustrado.">
 <meta name="theme-color" content="#1f2b47">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -98,7 +98,7 @@ input[type=text],input[type=search],input[type=number],input[type=date],input[ty
 .week .n{grid-column:1/-1;font-weight:700;font-size:13px;color:var(--mute);margin-top:8px}
 .dot{width:24px;height:24px;border-radius:50%;margin:0 auto;background:var(--bg);display:grid;place-items:center;font:800 11px Nunito,sans-serif;color:#fff}
 .dot.on{background:var(--ok)}.dot.half{background:color-mix(in srgb,var(--water) 55%,transparent)}
-.dot.a{background:var(--a)}.dot.b{background:var(--b)}
+.dot.ab{background:var(--ab);font-size:9px}.dot.a{background:var(--a)}.dot.b{background:var(--b)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .stat{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font:600 24px Fredoka,sans-serif}
@@ -115,7 +115,7 @@ label.f input,label.f textarea{margin-top:4px}
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
-.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;width:100%}
+.tabs div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:560px;width:100%}
 .tabs button{border:0;background:none;min-height:54px;display:grid;justify-items:center;gap:2px;font-weight:800;font-size:12px;color:var(--mute);border-radius:14px}
 .tabs button[aria-current=page]{color:var(--ink);background:var(--bg)}
 .tabs svg{width:24px;height:24px}
@@ -153,6 +153,30 @@ label.f input,label.f textarea{margin-top:4px}
 .ga{text-align:right}.ga b{font:600 17px Fredoka,sans-serif;display:block}
 .ga small.pos{color:light-dark(#11663f,#8fe0b6)}.ga small.neg{color:light-dark(#b3304f,#ff9fb5)}
 .gd{background:var(--bg);border-radius:14px;padding:10px 12px;margin:0 0 8px;font-size:14px;line-height:1.6}
+@media (max-width:374px){.tabs{padding-left:2px;padding-right:2px}.tabs button{font-size:11px;padding:1px 0}}
+.habit .ed{font-size:13px;font-weight:800;color:var(--mute);flex:none;text-decoration:underline;text-underline-offset:3px}
+.edb{background:var(--bg);border-radius:0 0 16px 16px;margin-top:-10px;padding:14px 12px 12px}
+.edb .lbl:first-child{margin-top:4px}
+.edb .seg button,.edb input{background:var(--card)}
+.edb .seg button.pa[aria-pressed=true]{background:var(--a)}.edb .seg button.pb[aria-pressed=true]{background:var(--b)}.edb .seg button.pab[aria-pressed=true]{background:#7550c9}.edb .seg button.po[aria-pressed=true]{background:var(--navy)}
+.edb .btn.soft{background:var(--card)}
+.edb input[type=time]{-webkit-appearance:none;appearance:none;min-height:48px}
+.edb ol{list-style:none;margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.45}
+.edb li{padding:2px 0;overflow-wrap:anywhere}
+.mk.o{background:var(--mute)}.pt.o{background:#5d6270}
+.meal{border-top:1px solid var(--line);padding:12px 0}
+.meal:first-of-type{border-top:0}
+.meal>b{font:600 17px Fredoka,sans-serif}
+.meal .q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.meal .q4 button{border:0;background:var(--bg);border-radius:12px;min-height:44px;padding:4px 0;font-weight:800;font-size:clamp(12px,3.6vw,14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meal .habit{margin-top:0}
+.meal .mt{width:12px;height:12px;border-radius:50%;flex:none}
+.brs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:14px;font-weight:700;font-size:14px}
+.brs .bar{margin:0;height:12px}.brs .bar i.a{background:var(--a)}.brs .bar i.b{background:var(--b)}.brs .bar i.ab{background:var(--ab)}.brs .bar i.o{background:var(--mute)}
+.brs span:nth-child(3n){text-align:right;min-width:20px}
+.dn{display:flex;align-items:center;gap:6px}.dn h2{flex:1;display:block}.dn h2::first-letter{text-transform:uppercase}
+.dn button{border:0;background:var(--bg);min-width:44px;height:44px;border-radius:999px;font-size:20px;font-weight:800}.dn button.t{font-size:14px;padding:0 14px}.dn button:disabled{opacity:.35}
+.mhs{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 4px}
 .flt{display:flex;gap:5px;overflow-x:auto;margin:14px -14px 0;padding:2px 14px;scrollbar-width:none}
 .flt::-webkit-scrollbar{display:none}
 .flt button{flex:none;border:0;background:var(--card);border-radius:999px;min-height:40px;padding:6px 11px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
@@ -207,6 +231,7 @@ textarea{resize:vertical;min-height:84px;display:block}
 <nav class="tabs" id="tabs" hidden><div>
   <button data-v="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoy</button>
   <button data-v="planes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Planes</button>
+  <button data-v="comida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5s1.500-6 3-6z"/></svg>Comida</button>
   <button data-v="semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Semana</button>
   <button data-v="gastos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Gastos</button>
   <button data-v="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
@@ -320,7 +345,7 @@ function CloudStore(code){
 const err = e => { console.warn(e); toast("No se pudo guardar. ¿Tienes internet?"); };
 
 // ==================== Estado ====================
-const S = { store: null, cfg: undefined, days: {}, todos: {}, gastos: {}, planes: {}, termo: null, ttOpen: false, me: null, view: "hoy", date: today(), wasFull: null,
+const S = { store: null, cfg: undefined, days: {}, todos: {}, gastos: {}, planes: {}, comidas: {}, oe: null, cv: { day: null, per: "sem", ed: null, show: 30 }, termo: null, ttOpen: false, me: null, view: "hoy", date: today(), wasFull: null,
   gf: { open:false, kind:"g", edit:null, desc:"", amt:"", date:"", payer:null, split:"50", pct:"50", sel:null, cdel:null, show:30 },
   pv: { ym:null, day:null, who:"all", hist:"all", q:"", sel:null, cdel:null, show:30 },
   pf: { open:false, edit:null } };
@@ -359,6 +384,7 @@ function listen(){
   unsubs.push(S.store.on("todos", v => { S.todos = v || {}; render(); }));
   unsubs.push(S.store.on("gastos", v => { S.gastos = v || {}; render(); }));
   unsubs.push(S.store.on("planes", v => { S.planes = v || {}; render(); }));
+  unsubs.push(S.store.on("comidas", v => { S.comidas = v || {}; render(); }));
   unsubs.push(S.store.on("termo", v => { S.termo = v || null; render(); }));
 }
 
@@ -418,7 +444,8 @@ function pct(w, k = S.date){ const hs = habitsOf(w); if(!hs.length) return 0;
 const full = (w, k) => pct(w, k) >= 0.999;
 function streak(w){ let k = today(), n = 0; if(!full(w, k)) k = addDays(k, -1);
   while(S.days[k] && full(w, k) && n < 365){ n++; k = addDays(k, -1); } return n; }
-const dogDone = (id, k = S.date) => (D(k).osito || {})[id];
+const dogRec = (id, k = S.date) => (D(k).osito || {})[id];
+const dogDone = (id, k = S.date) => { const x = dogRec(id, k); return x && !x.off ? x : undefined; };
 
 // ==================== Render ====================
 function render(){
@@ -428,7 +455,7 @@ function render(){
   $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.v === S.view ? "page" : "false"));
   const a = document.activeElement, keep = a && a.id && /^(INPUT|TEXTAREA)$/.test(a.tagName) ? { id: a.id, v: a.value, s: a.selectionStart } : null;
   header();
-  $("app").innerHTML = S.view === "hoy" ? viewHoy() : S.view === "semana" ? viewSemana() : S.view === "gastos" ? viewGastos() : S.view === "planes" ? viewPlanes() : viewAjustes();
+  $("app").innerHTML = S.view === "hoy" ? viewHoy() : S.view === "semana" ? viewSemana() : S.view === "gastos" ? viewGastos() : S.view === "planes" ? viewPlanes() : S.view === "comida" ? viewComida() : viewAjustes();
   wire();
   if(keep && $(keep.id)){ const el = $(keep.id); el.value = keep.v; el.focus(); try{ el.setSelectionRange(keep.s, keep.s); }catch(e){} }
   celebrate();
@@ -445,14 +472,15 @@ function ring(w){
 function header(){
   if(S.view === "gastos") return headerGastos();
   if(S.view === "planes") return headerPlanes();
+  if(S.view === "comida") return headerComida();
   const isToday = S.date === today(), d = keyDate(S.date);
   const label = isToday ? "Hoy" : S.date === addDays(today(), -1) ? "Ayer" : d.toLocaleDateString("es-CL",{weekday:"long"});
   $("hdr").innerHTML = `<div class="dnav"><button id="prev" aria-label="Día anterior">‹</button>
     <div><b style="text-transform:capitalize">${label}</b><small>${d.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}</small></div>
     <button id="next" aria-label="Día siguiente" ${isToday?"disabled":""}>›</button></div>
     ${hasHabits() ? `<div class="duo">${ring(S.me)}${ring(other(S.me))}</div>` : ""}`;
-  $("prev").onclick = () => { if(S.date > addDays(today(), -59)){ S.date = addDays(S.date, -1); S.wasFull = null; render(); } };
-  $("next").onclick = () => { if(S.date < today()){ S.date = addDays(S.date, 1); S.wasFull = null; render(); } };
+  $("prev").onclick = () => { if(S.date > addDays(today(), -59)){ S.date = addDays(S.date, -1); S.oe = null; S.wasFull = null; render(); } };
+  $("next").onclick = () => { if(S.date < today()){ S.date = addDays(S.date, 1); S.oe = null; S.wasFull = null; render(); } };
 }
 
 
@@ -487,7 +515,9 @@ function viewHoy(){
     return `<button class="habit" data-h="${esc(h.id)}" aria-pressed="${on}"><span class="ck">${CHECK}</span>${icon(h.i, w2c(me))}<span class="lb">${esc(h.t)}</span></button>`; }).join("");
   const otH = habitsOf(ot).map(h => `<span class="chip ${done(ot,h.id)?"on":""}">${done(ot,h.id)?"✓ ":""}${esc(h.t)}</span>`).join("");
   const dogRows = dogTasks().map(t => { const x = dogDone(t.id);
-    return `<button class="habit" data-o="${esc(t.id)}" aria-pressed="${!!x}"><span class="ck">${CHECK}</span>${icon(t.i, "var(--dog)")}<span class="lb">${esc(t.t)}${x ? `<small>Lo hizo ${esc(n[x.by] || "")}${x.at ? " · " + hhmm(x.at) : ""}</small>` : ""}</span></button>`; }).join("");
+    if(!x) return `<button class="habit" data-o="${esc(t.id)}" aria-pressed="false"><span class="ck">${CHECK}</span>${icon(t.i, "var(--dog)")}<span class="lb">${esc(t.t)}</span></button>`;
+    const op = S.oe && S.oe.id === t.id;
+    return `<button class="habit" data-oe="${esc(t.id)}" aria-pressed="true" aria-expanded="${!!op}"><span class="ck">${CHECK}</span>${icon(t.i, "var(--dog)")}<span class="lb">${esc(t.t)}<small>Lo ${x.by === "ab" ? "hicieron ambos" : "hizo " + esc(n[x.by] || "")}${x.at ? " · " + hhmm(x.at) : ""}${wasEdited(x) ? " · editado" : ""}</small></span><span class="ed">${op ? "Cerrar" : "Editar"}</span></button>${op ? dogEditor(x) : ""}`; }).join("");
   const td = Object.entries(S.todos).map(([id, t]) => ({ id, ...t })).sort((x, y) => (x.done - y.done) || ((x.at||0) - (y.at||0)));
   const todos = td.map(t => `<div class="todo ${t.done?"done":""}"><button class="cb ${t.done?"on":""}" data-td="${esc(t.id)}" aria-label="${t.done?"Desmarcar":"Marcar"}">${t.done?CHECK:""}</button>
     <span class="t">${esc(t.t)}<small>${esc(n[t.by] || "")}${t.done && t.doneBy ? " · hecho por " + esc(n[t.doneBy] || "") : ""}</small></span><button class="x" data-del="${esc(t.id)}" aria-label="Borrar">✕</button></div>`).join("");
@@ -519,9 +549,9 @@ function viewSemana(){
       <div class="stats"><div class="stat"><b>${fullD}/7</b><small>días completos</small></div>${hstats}</div>
       <div class="week">${head}${rows}</div></section>`;
   };
-  const dog = dogTasks().map(t => `<span class="n">${esc(t.t)}</span>${ks.map(k => { const x = dogDone(t.id, k); return `<span class="dot ${x?x.by:""}">${x ? esc((n[x.by]||"?")[0].toUpperCase()) : ""}</span>`; }).join("")}`).join("");
-  const walksA = ks.reduce((s,k) => s + dogTasks().filter(t => (dogDone(t.id,k)||{}).by === "a").length, 0);
-  const walksB = ks.reduce((s,k) => s + dogTasks().filter(t => (dogDone(t.id,k)||{}).by === "b").length, 0);
+  const dog = dogTasks().map(t => `<span class="n">${esc(t.t)}</span>${ks.map(k => { const x = dogDone(t.id, k); return `<span class="dot ${x?x.by:""}">${x ? esc(x.by === "ab" ? (n.a[0] + n.b[0]).toUpperCase() : (n[x.by]||"?")[0].toUpperCase()) : ""}</span>`; }).join("")}`).join("");
+  const walksA = ks.reduce((s,k) => s + dogTasks().filter(t => ["a","ab"].includes((dogDone(t.id,k)||{}).by)).length, 0);
+  const walksB = ks.reduce((s,k) => s + dogTasks().filter(t => ["b","ab"].includes((dogDone(t.id,k)||{}).by)).length, 0);
   return `${hasHabits() ? person(S.me) + person(other(S.me)) : ""}
   <section class="card"><h2 style="color:var(--dog)">${esc(S.cfg.dog||"Osito")}<span class="tag">quién lo hizo</span></h2>
     <p class="muted" style="font-size:14px;margin:6px 0 0">Esta semana: <b style="color:var(--a)">${esc(n.a)} ${walksA}</b> · <b style="color:var(--b)">${esc(n.b)} ${walksB}</b></p>
@@ -566,6 +596,8 @@ function wire(){
   const st = S.store, k = S.date, me = S.me;
   if(S.view === "gastos") wireGastos();
   if(S.view === "planes") wirePlanes();
+  if(S.view === "comida") wireComida();
+  if(S.view === "hoy") wireOsito();
   if($("pnew")) $("pnew").onclick = () => { S.view = "planes"; openPForm(); };
   if($("ton")) $("ton").onclick = () => { st.set("termo", { on: true, at: st.now(), by: me }); S.ttOpen = false; toast("Termo prendido. Te mostramos cuándo estará listo."); };
   if($("toff")) $("toff").onclick = () => { const t = S.termo || {}; st.set("termo", { on: false, at: t.at || null, by: t.by || null, off: st.now(), offBy: me }); S.ttOpen = false; toast("Termo apagado"); };
@@ -576,11 +608,6 @@ function wire(){
   $("app").querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   $("app").querySelectorAll("[data-h]").forEach(b => b.onclick = () => {
     const id = b.dataset.h; st.set(`days/${k}/${me}/h/${id}`, done(me, id) ? null : true); if(navigator.vibrate) navigator.vibrate(10);
-  });
-  $("app").querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
-    const id = b.dataset.o, x = dogDone(id);
-    st.set(`days/${k}/osito/${id}`, x ? null : { by: me, at: st.now() });
-    if(!x) toast(`¡${S.cfg.dog || "Osito"} te lo agradece!`);
   });
   if($("fadd")) $("fadd").onsubmit = e => { e.preventDefault(); const t = $("tdin").value.trim(); if(!t) return;
     st.push("todos", { t: t.slice(0,120), by: me, at: st.now(), done: false }); $("tdin").value = ""; };
@@ -955,6 +982,123 @@ function wirePlanes(){
   $("pform").onsubmit = e => { e.preventDefault(); pSave(); };
 }
 
+// ==================== Registro de cambios (Osito y Comida) ====================
+// Cada marca guarda mb/ma (quién y cuándo la anotó) y log (cada edición: quién, cuándo y qué cambió).
+// Desmarcar no borra: deja off = true para conservar el registro.
+const logOf = x => Object.entries((x && x.log) || {}).map(([lid, l]) => ({ lid, ...l })).sort((p, q) => (p.at || 0) - (q.at || 0) || p.lid.localeCompare(q.lid));
+const wasEdited = x => logOf(x).some(l => l.a === "ed");
+const logUp = (base, a, de) => ({ [base + "/log/" + Date.now().toString(36) + uid(4)]: { a, by: S.me, at: S.store.now(), ...(de ? { de: de.slice(0, 300) } : {}) } });
+const LOGT = { ed: "Editado", off: "Desmarcado", on: "Marcado de nuevo" };
+function logHTML(x, by0, at0){
+  const n = S.cfg.names, by = x.mb || by0, at = x.ma || at0;
+  return `<ol aria-label="Registro de cambios">${by ? `<li>Marcado por ${esc(n[by] || "—")}${at ? " · " + esc(fStamp(at)) : ""}</li>` : ""}${logOf(x).map(l =>
+    `<li>${LOGT[l.a] || "Cambio"} por ${esc(n[l.by] || "—")} · ${esc(fStamp(l.at))}${l.de ? "<br>" + esc(l.de) : ""}</li>`).join("")}</ol>`;
+}
+// marca al tiro; si antes se había desmarcado, conserva su registro
+function markRec(base, old, rec){
+  const st = S.store, full = { ...rec, mb: S.me, ma: st.now() };
+  if(!old) return st.set(base, full);
+  const up = { [base + "/off"]: null }; for(const q in rec) up[base + "/" + q] = rec[q];
+  if(!old.mb) up[base + "/mb"] = S.me; if(!old.ma) up[base + "/ma"] = st.now();
+  st.update({ ...up, ...logUp(base, "on") });
+}
+const segWho = (attr, cur, extra) => { const n = S.cfg.names; return `<div class="seg" role="group">${[["a", "pa", n.a], ["b", "pb", n.b], ["ab", "pab", "Ambos"], ...(extra ? [extra] : [])].map(([w, c, t]) => `<button type="button" class="${c}" ${attr}="${w}" aria-pressed="${cur === w}">${esc(t)}</button>`).join("")}</div>`; };
+
+function dogEditor(x){
+  const f = S.oe;
+  return `<form class="edb" id="oef"><div class="lbl">¿Quién lo hizo?</div>${segWho("data-ow", f.by)}
+    <label class="f">Hora<input type="time" id="oehr" value="${esc(f.hr)}"></label>
+    <div class="row"><button class="btn sm" type="submit">Guardar</button><button class="btn soft sm" type="button" id="oeoff">Desmarcar</button></div>
+    ${logHTML(x, logOf(x).length ? null : x.by, logOf(x).length ? null : x.at)}</form>`;
+}
+function wireOsito(){
+  const A = $("app"), st = S.store, k = S.date, me = S.me, base = id => `days/${k}/osito/${id}`;
+  A.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const id = b.dataset.o;
+    // en un día anterior no se inventa la hora: queda sin hora hasta que la editen
+    markRec(base(id), dogRec(id), { by: me, at: k === today() ? st.now() : null });
+    if(navigator.vibrate) navigator.vibrate(10); toast(`¡${S.cfg.dog || "Osito"} te lo agradece!`); });
+  A.querySelectorAll("[data-oe]").forEach(b => b.onclick = () => { const id = b.dataset.oe, x = dogDone(id);
+    S.oe = S.oe && S.oe.id === id ? null : { id, by: x.by, hr: x.at ? hhmm(x.at) : "" }; render(); });
+  const f = S.oe; if(!f || !$("oef")) return;
+  A.querySelectorAll("[data-ow]").forEach(b => b.onclick = () => { f.by = b.dataset.ow; render(); });
+  $("oehr").oninput = $("oehr").onchange = e => { f.hr = e.target.value; };
+  $("oeoff").onclick = () => { st.update({ [base(f.id) + "/off"]: true, ...logUp(base(f.id), "off") }); S.oe = null; toast("Desmarcado"); render(); };
+  $("oef").onsubmit = e => { e.preventDefault(); const x = dogDone(f.id); if(!x){ S.oe = null; return render(); }
+    const hr = (f.hr || "").slice(0, 5), was = x.at ? hhmm(x.at) : "", up = {}, ch = [], b = base(f.id);
+    if(f.by !== x.by){ up[b + "/by"] = f.by; ch.push(`Quién: ${whoName(x.by)} → ${whoName(f.by)}`); }
+    if(hr !== was){ let at = null;
+      if(/^\d{2}:\d{2}$/.test(hr)){ const d = keyDate(k), [h, m] = hr.split(":").map(Number); d.setHours(h, m, 0, 0); at = d.getTime(); if(at > Date.now()) return toast("Esa hora todavía no llega"); }
+      up[b + "/at"] = at; ch.push(`Hora: ${was || "sin hora"} → ${hr || "sin hora"}`); }
+    if(ch.length){ if(!x.mb){ up[b + "/mb"] = x.by; if(x.at) up[b + "/ma"] = x.at; } st.update({ ...up, ...logUp(b, "ed", ch.join(" · ")) }); }
+    S.oe = null; toast(ch.length ? "Cambio guardado" : "Sin cambios"); render(); };
+}
+
+// ==================== Comida en casa ====================
+// comidas/<fecha>/<comida>: c (quién cocinó: "a", "b", "ab" o "o" = pedimos), d (qué comieron), mb, ma, off y log.
+// Hay un solo registro por comida y día, así no se cuenta dos veces si los dos la marcan.
+const MEALS = [["de", "Desayuno"], ["al", "Almuerzo"], ["on", "Once"], ["ce", "Cena"]];
+const mName = m => (MEALS.find(q => q[0] === m) || [])[1] || "";
+const COOK = ["a", "b", "ab", "o"], cookName = c => c === "o" ? "Pedimos" : whoName(c);
+const cookTxt = c => c === "o" ? "Pedimos comida" : c === "ab" ? "Cocinaron ambos" : "Cocinó " + whoName(c);
+const mRec = (k, m) => ((S.comidas || {})[k] || {})[m];
+const mGet = (k, m) => { const x = mRec(k, m); return x && !x.off && COOK.includes(x.c) ? x : null; };
+const mAll = () => Object.keys(S.comidas || {}).filter(isKey).flatMap(k => MEALS.map(([m], i) => ({ k, m, i, x: mGet(k, m) })).filter(o => o.x));
+const monday = k => addDays(k, -((keyDate(k).getDay() + 6) % 7));
+const PER = { sem: ["Semana", "Esta semana", () => monday(today())], mes: ["Mes", "Este mes", () => today().slice(0, 7) + "-01"], ano: ["Año", "Este año", () => today().slice(0, 4) + "-01-01"], all: ["Todo", "Desde siempre", () => "0"] };
+const byCook = l => COOK.map(c => [c, l.filter(o => o.x.c === c).length]);
+const cookSum = l => byCook(l).filter(q => q[1]).map(([c, q]) => `${cookName(c)} ${q}`).join(" · ");
+const nMeals = q => `${q} ${q === 1 ? "comida" : "comidas"}`;
+
+function headerComida(){
+  const l = mAll().filter(o => o.k >= monday(today()));
+  $("hdr").innerHTML = `<div class="dnav" style="justify-content:center"><div><b>Comida</b><small>Cuánto comemos en casa y quién cocina</small></div></div>
+    <div class="bal"><small>Esta semana en casa</small><b>${nMeals(l.length)}</b><small style="margin-top:4px">${l.length ? "Cocinó: " + esc(cookSum(l)) : "Marquen la primera"}</small></div>`;
+}
+function viewComida(){
+  const v = S.cv, t = today(), k = v.day || t, all = mAll();
+  const meals = MEALS.map(([m, name]) => { const x = mGet(k, m), op = v.ed && v.ed.m === m;
+    if(!x) return `<div class="meal"><b>${name}</b><div class="q4" role="group" aria-label="${name}: quién cocinó">${COOK.map(c => `<button type="button" data-mc="${m}|${c}">${esc(cookName(c))}</button>`).join("")}</div></div>`;
+    return `<div class="meal"><button class="habit" data-me="${m}" aria-expanded="${!!op}"><i class="mt mk ${x.c}"></i><span class="lb">${name}${x.d ? ": " + esc(x.d) : ""}<small>${esc(cookTxt(x.c))}${wasEdited(x) ? " · editado" : ""}</small></span><span class="ed">${op ? "Cerrar" : "Editar"}</span></button>
+      ${op ? `<form class="edb" id="mef"><div class="lbl">¿Quién cocinó?</div>${segWho("data-mw", v.ed.c, ["o", "po", "Pedimos"])}
+        <label class="f">¿Qué comieron? (opcional)<input type="text" id="med" maxlength="60" value="${esc(v.ed.d)}" placeholder="Ej: lentejas"></label>
+        <div class="row"><button class="btn sm" type="submit">Guardar</button><button class="btn soft sm" type="button" id="meoff">Desmarcar</button></div>${logHTML(x)}</form>` : ""}</div>`; }).join("");
+  const P = PER[v.per], l = all.filter(o => o.k >= P[2]()), max = Math.max(1, ...byCook(l).map(q => q[1]));
+  const bars = byCook(l).map(([c, q]) => `<span>${esc(cookName(c))}</span><span class="bar"><i class="${c}" style="width:${q / max * 100}%"></i></span><span>${q}</span>`).join("");
+  const hist = all.slice().sort((p, q) => q.k.localeCompare(p.k) || q.i - p.i); let last = "", rows = "";
+  hist.slice(0, v.show).forEach(({ k: dk, m, x }) => { const mk = dk.slice(0, 7), d = keyDate(dk);
+    if(mk !== last){ last = mk; const ml = all.filter(o => o.k.startsWith(mk)); rows += `<h3 class="mh">${esc(monthLabel(dk))}</h3><p class="mhs">${nMeals(ml.length)} en casa · ${esc(cookSum(ml))}</p>`; }
+    rows += `<button class="pr" data-mh="${dk}|${m}"><span class="pt ${x.c}">${d.getDate()}<small>${esc(d.toLocaleDateString("es-CL", { month: "short" }).replace(".", ""))}</small></span><span class="px"><b>${mName(m)}${x.d ? ": " + esc(x.d) : ""}</b><small>${esc(cookTxt(x.c))}</small></span><span class="ps">${esc(d.toLocaleDateString("es-CL", { weekday: "short" }).replace(".", ""))}</span></button>`; });
+  const lbl = k === t ? "Hoy" : k === addDays(t, -1) ? "Ayer" : fLong(k);
+  return `<section class="card" id="mday"><div class="dn"><h2>${esc(lbl)}</h2>${k === t ? "" : `<button class="t" id="mnow">Hoy</button>`}<button id="mprev" aria-label="Día anterior">‹</button><button id="mnext" aria-label="Día siguiente" ${k >= t ? "disabled" : ""}>›</button></div>
+    <p class="muted" style="font-size:14px;margin:4px 0 4px">Si comieron en casa, toquen quién cocinó.</p>${meals}</section>
+  <section class="card"><h2>Resumen</h2><div class="flt in" role="group" aria-label="Período">${Object.keys(PER).map(q => `<button data-mp="${q}" aria-pressed="${v.per === q}">${PER[q][0]}</button>`).join("")}</div>
+    <p style="margin:12px 0 0;font-weight:700">${P[1]}: ${nMeals(l.length)} en casa</p><div class="brs">${bars}</div>
+    <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">${MEALS.map(([m, name]) => `<div class="stat" style="padding:10px 2px"><b>${l.filter(o => o.m === m).length}</b><small>${name}</small></div>`).join("")}</div></section>
+  <section class="card"><h2>Historial</h2>${rows || `<p class="muted">Aquí queda guardada cada comida en casa.</p>`}${hist.length > v.show ? `<div class="row"><button class="btn soft sm" id="mmore">Ver más</button></div>` : ""}</section>`;
+}
+function wireComida(){
+  const A = $("app"), st = S.store, v = S.cv, k = v.day || today(), q = s => A.querySelectorAll(s), base = m => `comidas/${k}/${m}`;
+  const day = d => { v.day = d >= today() ? null : d; v.ed = null; render(); };
+  const open = m => { const x = mGet(k, m); v.ed = { m, c: x.c, d: x.d || "" }; };
+  $("mprev").onclick = () => day(addDays(k, -1)); $("mnext").onclick = () => day(addDays(k, 1)); if($("mnow")) $("mnow").onclick = () => day(today());
+  if($("mmore")) $("mmore").onclick = () => { v.show += 30; render(); };
+  q("[data-mp]").forEach(b => b.onclick = () => { v.per = b.dataset.mp; render(); });
+  q("[data-mc]").forEach(b => b.onclick = () => { const [m, c] = b.dataset.mc.split("|"); markRec(base(m), mRec(k, m), { c, d: null }); if(navigator.vibrate) navigator.vibrate(10); toast(mName(m) + ": " + cookTxt(c).toLowerCase().replace(whoName(c).toLowerCase(), whoName(c))); });
+  q("[data-me]").forEach(b => b.onclick = () => { if(v.ed && v.ed.m === b.dataset.me) v.ed = null; else open(b.dataset.me); render(); });
+  q("[data-mh]").forEach(b => b.onclick = () => { const [d, m] = b.dataset.mh.split("|"), x = mGet(d, m); v.day = d === today() ? null : d; v.ed = { m, c: x.c, d: x.d || "" }; render(); $("mday").scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); });
+  const f = v.ed; if(!f || !$("mef")) return;
+  q("[data-mw]").forEach(b => b.onclick = () => { f.c = b.dataset.mw; render(); });
+  $("med").oninput = e => { f.d = e.target.value; };
+  $("meoff").onclick = () => { st.update({ [base(f.m) + "/off"]: true, ...logUp(base(f.m), "off") }); v.ed = null; toast("Desmarcado"); render(); };
+  $("mef").onsubmit = e => { e.preventDefault(); const x = mGet(k, f.m), d = f.d.trim().slice(0, 60), up = {}, ch = [], b = base(f.m); if(!x){ v.ed = null; return render(); }
+    if(f.c !== x.c){ up[b + "/c"] = f.c; ch.push(`Quién cocinó: ${cookName(x.c)} → ${cookName(f.c)}`); }
+    if(d !== (x.d || "")){ up[b + "/d"] = d || null; ch.push(`Qué comieron: ${x.d || "sin dato"} → ${d || "sin dato"}`); }
+    // agregar el plato por primera vez no cuenta como edición
+    const first = ch.length === 1 && !x.d && d;
+    if(ch.length) st.update({ ...up, ...(first ? {} : logUp(b, "ed", ch.join(" · "))) });
+    v.ed = null; toast(ch.length ? "Guardado" : "Sin cambios"); render(); };
+}
+
 function guessIcon(t, p){ const s = t.toLowerCase();
   if(p === "osito") return /com|aliment|agua|plato/.test(s) ? "bowl" : "paw";
   if(/ejerc|correr|gym|gimnasio|camin|yoga|bici|entren/.test(s)) return "run";
@@ -989,8 +1133,8 @@ setInterval(() => { const a = document.activeElement;
   if(S.cfg && S.me && S.view === "hoy" && S.termo && S.termo.on && !document.hidden && !(a && a.tagName === "INPUT")) render(); }, 30000);
 
 // al volver a la app después de medianoche, pasar al día nuevo
-document.addEventListener("visibilitychange", () => { if(!document.hidden && S.cfg && S.me && (S.view === "planes" || (S.view === "hoy" && S.termo && S.termo.on))) render();
-  if(!document.hidden && S.cfg && S.date !== today() && S.date === addDays(today(), -1)){ S.date = today(); S.wasFull = null; render(); } });
+document.addEventListener("visibilitychange", () => { if(!document.hidden && S.cfg && S.me && (S.view === "planes" || S.view === "comida" || (S.view === "hoy" && S.termo && S.termo.on))) render();
+  if(!document.hidden && S.cfg && S.date !== today() && S.date === addDays(today(), -1)){ S.date = today(); S.oe = null; S.wasFull = null; render(); } });
 
 // app instalable (solo fuera de Claude)
 if("serviceWorker" in navigator && location.protocol === "https:" && !/claude\.(ai|site)$|claudeusercontent/.test(location.hostname)){
