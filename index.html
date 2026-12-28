@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PELUPEZOSO</title>
-<meta name="claude:search" content="App de hábitos diarios para una pareja: cada uno marca su ejercicio, suma vasos de agua hacia su meta y ve el avance del otro en vivo. Tiene una sección para el perro con paseos y comidas, pendientes compartidos, gastos entre los dos con saldo de quién le debe a quién, vista semanal con rachas y ajustes. Diseño móvil con barra inferior, anillos de progreso y un perrito ilustrado.">
+<meta name="claude:search" content="App para una pareja con el cuidado del perro (paseos y comidas), el termo del agua caliente, un calendario de planes e hitos con historial, pendientes de la casa y gastos compartidos con el saldo de quién le debe a quién. Opcionalmente hábitos diarios con rachas. Diseño móvil con barra inferior y un perrito ilustrado.">
 <meta name="theme-color" content="#1f2b47">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,14 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6efe6,#14161b);--card:light-dark(#ffffff,#21242c);--ink:light-dark(#1f2433,#eef0f5);--mute:light-dark(#6b6f7b,#a3a8b5);--line:light-dark(#ece4d8,#2f333d);--navy:#1f2b47;--a:#3a6fe0;--b:#e8577a;--water:#2aa7e0;--dog:#a9733f;--honey:#ffb627;--ok:#1f9d63}
+:root{color-scheme:light dark;--bg:light-dark(#f6efe6,#14161b);--card:light-dark(#ffffff,#21242c);--ink:light-dark(#1f2433,#eef0f5);--mute:light-dark(#6b6f7b,#a3a8b5);--line:light-dark(#ece4d8,#2f333d);--navy:#1f2b47;--a:#3a6fe0;--b:#e8577a;--water:#2aa7e0;--dog:#a9733f;--honey:#ffb627;--ok:#1f9d63;--ab:light-dark(#7550c9,#8f6ee0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -53,7 +53,7 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
 .btn.soft{background:var(--line);color:var(--ink)}
 .btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-input[type=text],input[type=number],input[type=date],input[type=time]{width:100%;font-size:16px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text],input[type=search],input[type=number],input[type=date],input[type=time],textarea{width:100%;font-size:16px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 </style>
 <header class="top"><div class="wrap" id="hdr"></div></header>
 <main><div class="wrap" id="app"><div class="card"><p>Cargando…</p></div></div></main>
@@ -109,13 +109,13 @@ input[type=text],input[type=number],input[type=date],input[type=time]{width:100%
 .who{display:grid;gap:12px;margin-top:14px}
 .who button{min-height:70px;border-radius:20px;border:0;font:600 24px Fredoka,sans-serif;color:#fff}
 label.f{display:block;font-weight:800;font-size:14px;color:var(--mute);margin-top:12px}
-label.f input{margin-top:4px}
+label.f input,label.f textarea{margin-top:4px}
 .muted{color:var(--mute)}
 </style>
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
-.tabs div{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;width:100%}
+.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;width:100%}
 .tabs button{border:0;background:none;min-height:54px;display:grid;justify-items:center;gap:2px;font-weight:800;font-size:12px;color:var(--mute);border-radius:14px}
 .tabs button[aria-current=page]{color:var(--ink);background:var(--bg)}
 .tabs svg{width:24px;height:24px}
@@ -153,13 +153,61 @@ label.f input{margin-top:4px}
 .ga{text-align:right}.ga b{font:600 17px Fredoka,sans-serif;display:block}
 .ga small.pos{color:light-dark(#11663f,#8fe0b6)}.ga small.neg{color:light-dark(#b3304f,#ff9fb5)}
 .gd{background:var(--bg);border-radius:14px;padding:10px 12px;margin:0 0 8px;font-size:14px;line-height:1.6}
+.flt{display:flex;gap:5px;overflow-x:auto;margin:14px -14px 0;padding:2px 14px;scrollbar-width:none}
+.flt::-webkit-scrollbar{display:none}
+.flt button{flex:none;border:0;background:var(--card);border-radius:999px;min-height:40px;padding:6px 11px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.flt button[aria-pressed=true]{background:var(--navy);color:#fff}
+.flt.in{margin:10px -16px 0;padding:2px 16px}.flt.in button{background:var(--bg)}.flt.in button[aria-pressed=true]{background:var(--navy)}
+.mk{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.mk.a{background:var(--a)}.mk.b{background:var(--b)}.mk.ab{background:var(--ab)}
+.calh{display:flex;align-items:center;gap:6px}
+.calh h2{flex:1;display:block}.calh h2::first-letter{text-transform:uppercase}
+.calh button{border:0;background:var(--bg);min-width:44px;height:44px;border-radius:999px;font-size:20px;font-weight:800}
+.calh button.t{font-size:14px;padding:0 14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:10px}
+.cal .wd{text-align:center;font-weight:800;font-size:12px;color:var(--mute);padding-bottom:2px}
+.cal button{border:2px solid transparent;background:none;border-radius:14px;height:50px;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:15px;line-height:1.2}
+.cal button.has{background:var(--bg)}
+.cal button.past{color:var(--mute)}
+.cal button.now span:first-child{background:var(--honey);color:#1f2433;border-radius:999px;min-width:26px;padding:1px 4px}
+.cal button[aria-pressed=true]{border-color:var(--ink)}
+.cal .ms{display:flex;gap:3px;height:10px;align-items:center;justify-content:center}
+.cal .ms svg{width:11px;height:11px}
+.cal .ms .off{opacity:.35}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;font-weight:700;color:var(--mute)}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg svg{width:13px;height:13px}
+.agd{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.agd h3{font-size:17px}.agd h3::first-letter{text-transform:uppercase}
+.pr{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:10px 0;min-height:66px}
+.mh + .pr,.agd h3 + .pr,h2 + .pr{border-top:0}
+.pt{width:46px;height:48px;border-radius:13px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 20px/1 Fredoka,sans-serif}
+.pt small{font:800 11px/1.3 Nunito,sans-serif}
+.pt.a{background:#3a6fe0}.pt.b{background:#cf3f62}.pt.ab{background:#7550c9}
+.pr.dim .pt{opacity:.55}.pr.dim .px b{color:var(--mute)}
+.px b{display:block;overflow-wrap:anywhere;line-height:1.3}
+.px b svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
+.px small{display:block;color:var(--mute);font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ps{font-size:13px;font-weight:800;color:var(--mute);text-align:right;max-width:86px;line-height:1.25}
+.ps.soon{color:var(--ink)}.ps.ok{color:light-dark(#11663f,#8fe0b6)}.ps.no{color:light-dark(#b3304f,#ff9fb5)}
+.gd p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gd ol{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.45}
+.gd ol li{padding:2px 0;overflow-wrap:anywhere}
+.gd .btn.soft{background:var(--card)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two input{-webkit-appearance:none;appearance:none;min-height:50px}
+textarea{resize:vertical;min-height:84px;display:block}
+.seg button.pab[aria-pressed=true]{border-color:#7550c9;background:#7550c9}
+.lbl{font-weight:800;font-size:14px;color:var(--mute);margin-top:14px}
+.sw{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:50px;font-weight:800;text-align:left;margin-top:12px}
+.sw .cb{pointer-events:none}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;background:var(--navy);color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;z-index:9;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
 #toast.on{transform:translate(-50%,0);opacity:1}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 </style>
 <nav class="tabs" id="tabs" hidden><div>
   <button data-v="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoy</button>
-  <button data-v="semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</button>
+  <button data-v="planes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Planes</button>
+  <button data-v="semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Semana</button>
   <button data-v="gastos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Gastos</button>
   <button data-v="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
 </div></nav>
@@ -185,10 +233,9 @@ const firebaseConfig = {
 const ROOT = "hogares";
 // Valores iniciales: todo se puede cambiar después en Ajustes.
 const DEFAULTS = {
-  water: { a: 2500, b: 2500 },
   habits: {
-    a: [ { id: "ej", t: "Hacer ejercicio", i: "run" } ],
-    b: [ { id: "ej", t: "Hacer ejercicio", i: "run" } ]
+    a: [],
+    b: []
   },
   dog: "Osito",
   osito: [
@@ -211,7 +258,6 @@ const keyDate = k => { const [y,m,d] = k.split("-").map(Number); return new Date
 const addDays = (k,n) => { const d = keyDate(k); d.setDate(d.getDate()+n); return dayKey(d); };
 const today = () => dayKey(new Date());
 const hhmm = ts => ts ? new Date(ts).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}) : "";
-const liters = ml => (ml/1000).toLocaleString("es-CL",{minimumFractionDigits:1,maximumFractionDigits:2});
 const other = w => w === "a" ? "b" : "a";
 function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2400); }
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -274,8 +320,10 @@ function CloudStore(code){
 const err = e => { console.warn(e); toast("No se pudo guardar. ¿Tienes internet?"); };
 
 // ==================== Estado ====================
-const S = { store: null, cfg: undefined, days: {}, todos: {}, gastos: {}, termo: null, ttOpen: false, me: null, view: "hoy", date: today(), wasFull: null,
-  gf: { open:false, kind:"g", edit:null, desc:"", amt:"", date:"", payer:null, split:"50", pct:"50", sel:null, cdel:null, show:30 } };
+const S = { store: null, cfg: undefined, days: {}, todos: {}, gastos: {}, planes: {}, termo: null, ttOpen: false, me: null, view: "hoy", date: today(), wasFull: null,
+  gf: { open:false, kind:"g", edit:null, desc:"", amt:"", date:"", payer:null, split:"50", pct:"50", sel:null, cdel:null, show:30 },
+  pv: { ym:null, day:null, who:"all", hist:"all", q:"", sel:null, cdel:null, show:30 },
+  pf: { open:false, edit:null } };
 let unsubs = [];
 const D = (k = S.date) => S.days[k] || {};
 
@@ -302,10 +350,15 @@ async function boot(){
 
 function listen(){
   unsubs.forEach(f => f()); unsubs = [];
-  unsubs.push(S.store.on("config", v => { S.cfg = v; if(!v){ if(S.store.mode !== "demo" && !S.fromLink){ LS.set("nd-code", null); return screenCreate(); } return S.store.mode === "demo" ? screenCreate() : showError("No encontramos su espacio", "El link de invitación no es válido. Pídele a tu pareja que te lo mande de nuevo desde Ajustes."); } render(); }));
+  unsubs.push(S.store.on("config", v => { S.cfg = v; if(!v){ if(S.store.mode !== "demo" && !S.fromLink){ LS.set("nd-code", null); return screenCreate(); } return S.store.mode === "demo" ? screenCreate() : showError("No encontramos su espacio", "El link de invitación no es válido. Pídele a tu pareja que te lo mande de nuevo desde Ajustes."); } 
+    // El hábito "Hacer ejercicio" venía por defecto y ya no se usa: se quita una sola vez (si lo agregan de nuevo a mano, se respeta).
+    ["a","b"].forEach(w => { const l = arr(v.habits && v.habits[w]); const f = l.filter(h => !(h.id === "ej" && h.t === "Hacer ejercicio"));
+      if(f.length !== l.length) S.store.set("config/habits/" + w, f.length ? f : null); });
+    render(); }));
   unsubs.push(S.store.on("days", v => { S.days = v || {}; render(); }, 60));
   unsubs.push(S.store.on("todos", v => { S.todos = v || {}; render(); }));
   unsubs.push(S.store.on("gastos", v => { S.gastos = v || {}; render(); }));
+  unsubs.push(S.store.on("planes", v => { S.planes = v || {}; render(); }));
   unsubs.push(S.store.on("termo", v => { S.termo = v || null; render(); }));
 }
 
@@ -317,7 +370,7 @@ function joinSpace(txt){
 }
 function screenCreate(){
   $("tabs").hidden = true;
-  $("hdr").innerHTML = `<h1 style="font-size:30px">PELUPEZOSO</h1><p style="margin:6px 0 0;color:#c9d2ea">Sus hábitos, el agua, los pendientes y los cuidados de ${esc(DEFAULTS.dog)}, en un solo lugar.</p>`;
+  $("hdr").innerHTML = `<h1 style="font-size:30px">PELUPEZOSO</h1><p style="margin:6px 0 0;color:#c9d2ea">El termo, los planes, los gastos y los cuidados de ${esc(DEFAULTS.dog)}, en un solo lugar.</p>`;
   $("app").innerHTML = `<div class="card" style="text-align:center"><div style="width:110px;margin:0 auto">${DOG}</div>
     <h2 style="justify-content:center;font-size:24px;margin-top:6px">Creen su espacio</h2>
     <p class="muted" style="margin:6px 0 0">Lo crea uno de los dos. Después le mandas un link a tu pareja para que entre al mismo espacio.</p></div>
@@ -335,7 +388,7 @@ function screenCreate(){
   $("fc").onsubmit = async e => {
     e.preventDefault();
     const cfg = { names: { a: $("na").value.trim() || "Yo", b: $("nb").value.trim() || "Pareja" }, dog: $("nd").value.trim() || "Osito",
-      water: DEFAULTS.water, habits: DEFAULTS.habits, osito: DEFAULTS.osito, created: Date.now(), joined: { a: true } };
+      habits: DEFAULTS.habits, osito: DEFAULTS.osito, created: Date.now(), joined: { a: true } };
     if(!S.store){ const code = uid(24); LS.set("nd-code", code); S.store = CloudStore(code); }
     LS.set("nd-me-" + (S.store.code || "demo"), "a"); S.me = "a";
     await S.store.set("config", cfg); listen();
@@ -358,11 +411,10 @@ function screenWho(){
 const arr = v => Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === "object") ? Object.keys(v).sort((x,y)=>x-y).map(k => v[k]).filter(Boolean) : [];
 const habitsOf = w => arr(S.cfg.habits && S.cfg.habits[w]);
 const dogTasks = () => arr(S.cfg.osito);
-const goal = w => (S.cfg.water && S.cfg.water[w]) || 2500;
-const water = (w, k) => ((D(k)[w] || {}).w) || 0;
+const hasHabits = () => habitsOf("a").length + habitsOf("b").length > 0;
 const done = (w, id, k) => !!(((D(k)[w] || {}).h || {})[id]);
-function pct(w, k = S.date){ const hs = habitsOf(w); const tot = hs.length + 1;
-  const ok = hs.filter(h => done(w, h.id, k)).length + Math.min(1, water(w, k) / goal(w)); return ok / tot; }
+function pct(w, k = S.date){ const hs = habitsOf(w); if(!hs.length) return 0;
+  return hs.filter(h => done(w, h.id, k)).length / hs.length; }
 const full = (w, k) => pct(w, k) >= 0.999;
 function streak(w){ let k = today(), n = 0; if(!full(w, k)) k = addDays(k, -1);
   while(S.days[k] && full(w, k) && n < 365){ n++; k = addDays(k, -1); } return n; }
@@ -374,9 +426,9 @@ function render(){
   if(!S.me) return screenWho();
   $("tabs").hidden = false;
   $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.v === S.view ? "page" : "false"));
-  const a = document.activeElement, keep = a && a.id && a.tagName === "INPUT" ? { id: a.id, v: a.value, s: a.selectionStart } : null;
+  const a = document.activeElement, keep = a && a.id && /^(INPUT|TEXTAREA)$/.test(a.tagName) ? { id: a.id, v: a.value, s: a.selectionStart } : null;
   header();
-  $("app").innerHTML = S.view === "hoy" ? viewHoy() : S.view === "semana" ? viewSemana() : S.view === "gastos" ? viewGastos() : viewAjustes();
+  $("app").innerHTML = S.view === "hoy" ? viewHoy() : S.view === "semana" ? viewSemana() : S.view === "gastos" ? viewGastos() : S.view === "planes" ? viewPlanes() : viewAjustes();
   wire();
   if(keep && $(keep.id)){ const el = $(keep.id); el.value = keep.v; el.focus(); try{ el.setSelectionRange(keep.s, keep.s); }catch(e){} }
   celebrate();
@@ -392,23 +444,17 @@ function ring(w){
 }
 function header(){
   if(S.view === "gastos") return headerGastos();
+  if(S.view === "planes") return headerPlanes();
   const isToday = S.date === today(), d = keyDate(S.date);
   const label = isToday ? "Hoy" : S.date === addDays(today(), -1) ? "Ayer" : d.toLocaleDateString("es-CL",{weekday:"long"});
   $("hdr").innerHTML = `<div class="dnav"><button id="prev" aria-label="Día anterior">‹</button>
     <div><b style="text-transform:capitalize">${label}</b><small>${d.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}</small></div>
     <button id="next" aria-label="Día siguiente" ${isToday?"disabled":""}>›</button></div>
-    <div class="duo">${ring(S.me)}${ring(other(S.me))}</div>`;
+    ${hasHabits() ? `<div class="duo">${ring(S.me)}${ring(other(S.me))}</div>` : ""}`;
   $("prev").onclick = () => { if(S.date > addDays(today(), -59)){ S.date = addDays(S.date, -1); S.wasFull = null; render(); } };
   $("next").onclick = () => { if(S.date < today()){ S.date = addDays(S.date, 1); S.wasFull = null; render(); } };
 }
 
-function glass(w){
-  const f = Math.min(1, water(w) / goal(w)), y = 110 - 92*f;
-  return `<svg viewBox="0 0 96 120" aria-hidden="true"><defs><clipPath id="gc"><path d="M14 12h68l-8 100H22z"/></clipPath></defs>
-    <path d="M14 12h68l-8 100H22z" fill="color-mix(in srgb,var(--water) 10%,transparent)"/>
-    <rect x="0" y="${y}" width="96" height="120" fill="var(--water)" clip-path="url(#gc)"/>
-    <path d="M14 12h68l-8 100H22z" fill="none" stroke="var(--water)" stroke-width="4" stroke-linejoin="round"/></svg>`;
-}
 
 // ==================== Termo (calefón de agua) ====================
 // termo = { on: true/false, at: cuándo se prendió, by: quién, off: cuándo se apagó, offBy: quién }
@@ -449,16 +495,12 @@ function viewHoy(){
   return `${S.store.mode === "demo" ? `<div class="banner"><b>Modo prueba</b>Todo se guarda solo en este celular. Cuando la subas a GitHub, se sincroniza con el de tu pareja.</div>` : ""}
   ${notJoined ? `<div class="banner"><b>${esc(n[ot])} todavía no entra</b>Mándale su link de invitación desde Ajustes.<div class="row"><button class="btn sm" data-go="ajustes">Invitar</button></div></div>` : ""}
   ${termoCard()}
-  <section class="card"><h2>${icon("drop","var(--water)")}Tu agua<span class="tag">Meta ${liters(goal(me))} L</span></h2>
-    <div class="water">${glass(me)}<div><div class="big">${liters(water(me))} <small>de ${liters(goal(me))} L</small></div>
-      <div class="wbtns"><button data-ml="250">+ vaso</button><button data-ml="500">+ botella</button><button data-ml="-250" aria-label="Quitar un vaso">− vaso</button></div>
-      <p class="muted" style="font-size:13px;margin:6px 0 0">Vaso 250 ml · botella 500 ml</p></div></div></section>
-  <section class="card"><h2>Tus hábitos<span class="tag">${habitsOf(me).filter(h=>done(me,h.id)).length}/${habitsOf(me).length}</span></h2>${myH || `<p class="muted">Agrega hábitos en Ajustes.</p>`}</section>
+  ${planesCard()}
+  ${hasHabits() ? `<section class="card"><h2>Tus hábitos<span class="tag">${habitsOf(me).filter(h=>done(me,h.id)).length}/${habitsOf(me).length}</span></h2>${myH || `<p class="muted">Agrega hábitos en Ajustes.</p>`}</section>` : ""}
   <section class="card"><h2>${icon("paw","var(--dog)")}${esc(dog)}<span class="tag">Lo ven los dos</span></h2>
     <div class="dog"><div>${DOG}</div><p class="muted" style="margin:0;font-size:14px">${dogTasks().filter(t=>dogDone(t.id)).length} de ${dogTasks().length} listos. Quien lo haga, lo marca, y el otro lo ve al tiro.</p></div>${dogRows}</section>
-  <section class="card"><h2>${esc(n[ot])}<span class="tag">${Math.round(pct(ot)*100)}%</span></h2>
-    <div class="muted" style="font-size:14px;margin-top:6px">Agua: ${liters(water(ot))} de ${liters(goal(ot))} L</div><div class="bar"><i style="width:${Math.min(100, water(ot)/goal(ot)*100)}%"></i></div>
-    <div class="mini">${otH}</div></section>
+  ${hasHabits() ? `<section class="card"><h2>${esc(n[ot])}<span class="tag">${Math.round(pct(ot)*100)}%</span></h2>
+    <div class="mini">${otH}</div></section>` : ""}
   <section class="card"><h2>Pendientes de la casa</h2>
     <form class="addf" id="fadd"><input type="text" id="tdin" maxlength="120" placeholder="Ej: comprar comida para ${esc(dog)}" autocomplete="off"><button class="btn sm">Agregar</button></form>
     <div style="margin-top:8px">${todos || `<p class="muted">No hay pendientes. Bien ahí.</p>`}</div>
@@ -471,18 +513,16 @@ function viewSemana(){
   const head = `${ks.map(k => `<span class="h ${k===today()?"today":""}">${keyDate(k).toLocaleDateString("es-CL",{weekday:"narrow"}).toUpperCase()}<br>${keyDate(k).getDate()}</span>`).join("")}`;
   const person = w => {
     const rows = habitsOf(w).map(h => `<span class="n">${esc(h.t)}</span>${ks.map(k => `<span class="dot ${done(w,h.id,k)?"on":""}">${done(w,h.id,k)?CHK:""}</span>`).join("")}`).join("");
-    const wr = `<span class="n">Agua</span>${ks.map(k => { const f = water(w,k)/goal(w); return `<span class="dot ${f>=1?"on":f>0?"half":""}" title="${liters(water(w,k))} L"></span>`; }).join("")}`;
-    const avg = ks.reduce((s,k) => s + water(w,k), 0) / 7;
-    const ex = habitsOf(w)[0] ? ks.filter(k => done(w, habitsOf(w)[0].id, k)).length : 0;
+    const hstats = habitsOf(w).slice(0, 2).map(h => `<div class="stat"><b>${ks.filter(k => done(w, h.id, k)).length}/7</b><small>${esc(h.t.toLowerCase())}</small></div>`).join("");
     const fullD = ks.filter(k => full(w,k)).length;
     return `<section class="card"><h2 style="color:${w2c(w)}">${esc(n[w])}${w===S.me?" (tú)":""}<span class="tag">Racha: ${streak(w)}</span></h2>
-      <div class="stats"><div class="stat"><b>${fullD}/7</b><small>días completos</small></div><div class="stat"><b>${liters(avg)}</b><small>litros promedio</small></div><div class="stat"><b>${ex}/7</b><small>${esc(habitsOf(w)[0] ? habitsOf(w)[0].t.toLowerCase() : "hábito 1")}</small></div></div>
-      <div class="week">${head}${rows}${wr}</div></section>`;
+      <div class="stats"><div class="stat"><b>${fullD}/7</b><small>días completos</small></div>${hstats}</div>
+      <div class="week">${head}${rows}</div></section>`;
   };
   const dog = dogTasks().map(t => `<span class="n">${esc(t.t)}</span>${ks.map(k => { const x = dogDone(t.id, k); return `<span class="dot ${x?x.by:""}">${x ? esc((n[x.by]||"?")[0].toUpperCase()) : ""}</span>`; }).join("")}`).join("");
   const walksA = ks.reduce((s,k) => s + dogTasks().filter(t => (dogDone(t.id,k)||{}).by === "a").length, 0);
   const walksB = ks.reduce((s,k) => s + dogTasks().filter(t => (dogDone(t.id,k)||{}).by === "b").length, 0);
-  return `${person(S.me)}${person(other(S.me))}
+  return `${hasHabits() ? person(S.me) + person(other(S.me)) : ""}
   <section class="card"><h2 style="color:var(--dog)">${esc(S.cfg.dog||"Osito")}<span class="tag">quién lo hizo</span></h2>
     <p class="muted" style="font-size:14px;margin:6px 0 0">Esta semana: <b style="color:var(--a)">${esc(n.a)} ${walksA}</b> · <b style="color:var(--b)">${esc(n.b)} ${walksB}</b></p>
     <div class="week">${head}${dog}</div></section>
@@ -500,9 +540,6 @@ function viewAjustes(){
     <label class="f">${S.me==="a"?"Tú":"Tu pareja"}<input type="text" id="cfg-na" maxlength="20" value="${esc(n.a)}"></label>
     <label class="f">${S.me==="b"?"Tú":"Tu pareja"}<input type="text" id="cfg-nb" maxlength="20" value="${esc(n.b)}"></label>
     <label class="f">El perro<input type="text" id="cfg-dog" maxlength="20" value="${esc(S.cfg.dog||"Osito")}"></label></section>
-  <section class="card"><h2>Metas de agua (litros)</h2>
-    <label class="f">${esc(n.a)}<input type="number" id="cfg-wa" min="0.5" max="6" step="0.25" inputmode="decimal" value="${goal("a")/1000}"></label>
-    <label class="f">${esc(n.b)}<input type="number" id="cfg-wb" min="0.5" max="6" step="0.25" inputmode="decimal" value="${goal("b")/1000}"></label></section>
   <section class="card"><h2>Termo del agua</h2>
     <label class="f">Horas que necesita para calentar<input type="number" id="cfg-th" min="0.5" max="12" step="0.5" inputmode="decimal" value="${termoH()}"></label></section>
   ${listEditor("Hábitos de " + esc(n[S.me]) + " (tú)", "habits/" + S.me, habitsOf(S.me), w2c(S.me))}
@@ -528,6 +565,8 @@ function viewAjustes(){
 function wire(){
   const st = S.store, k = S.date, me = S.me;
   if(S.view === "gastos") wireGastos();
+  if(S.view === "planes") wirePlanes();
+  if($("pnew")) $("pnew").onclick = () => { S.view = "planes"; openPForm(); };
   if($("ton")) $("ton").onclick = () => { st.set("termo", { on: true, at: st.now(), by: me }); S.ttOpen = false; toast("Termo prendido. Te mostramos cuándo estará listo."); };
   if($("toff")) $("toff").onclick = () => { const t = S.termo || {}; st.set("termo", { on: false, at: t.at || null, by: t.by || null, off: st.now(), offBy: me }); S.ttOpen = false; toast("Termo apagado"); };
   if($("ttfix")) $("ttfix").onclick = () => { S.ttOpen = !S.ttOpen; render(); };
@@ -535,10 +574,6 @@ function wire(){
     const [h, m] = v.split(":").map(Number), d = new Date(); d.setHours(h, m, 0, 0); if(d.getTime() > Date.now()) d.setDate(d.getDate() - 1);
     const t = S.termo || {}; st.set("termo", { on: true, at: d.getTime(), by: t.by || me }); S.ttOpen = false; toast("Hora corregida"); };
   $("app").querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-  $("app").querySelectorAll("[data-ml]").forEach(b => b.onclick = () => {
-    const v = Math.max(0, Math.min(8000, water(me) + Number(b.dataset.ml)));
-    st.set(`days/${k}/${me}/w`, v); if(navigator.vibrate) navigator.vibrate(10);
-  });
   $("app").querySelectorAll("[data-h]").forEach(b => b.onclick = () => {
     const id = b.dataset.h; st.set(`days/${k}/${me}/h/${id}`, done(me, id) ? null : true); if(navigator.vibrate) navigator.vibrate(10);
   });
@@ -558,8 +593,6 @@ function wire(){
   const saveText = (id, path, def) => { const el = $(id); if(el) el.onchange = () => { const v = el.value.trim() || def; st.set("config/" + path, v.slice(0,20)); toast("Guardado"); }; };
   saveText("cfg-na", "names/a", "Yo"); saveText("cfg-nb", "names/b", "Pareja"); saveText("cfg-dog", "dog", "Osito");
   if($("cfg-th")) $("cfg-th").onchange = () => { const v = Math.max(0.5, Math.min(12, parseFloat(String($("cfg-th").value).replace(",", ".")) || 3)); st.set("config/termoH", v); toast("Guardado"); };
-  ["a","b"].forEach(w => { const el = $("cfg-w" + w); if(el) el.onchange = () => { const v = Math.round(Math.max(0.5, Math.min(6, parseFloat(String(el.value).replace(",", ".")) || 2.5)) * 1000);
-    st.set("config/water/" + w, v); toast("Meta guardada"); }; });
   const listAt = p => { const parts = p.split("/"); let o = S.cfg; for(const x of parts) o = (o || {})[x]; return arr(o); };
   $("app").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const [p, i] = b.dataset.rm.split("|"); const l = listAt(p); l.splice(+i, 1); st.set("config/" + p, l); });
   $("app").querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const [p, i] = b.dataset.up.split("|"); const l = listAt(p), j = +i; if(j < 1) return; [l[j-1], l[j]] = [l[j], l[j-1]]; st.set("config/" + p, l); });
@@ -703,6 +736,225 @@ function wireGastos(){
   };
 }
 
+// ==================== Planes (calendario, hitos e historial) ====================
+// planes/<id>: k ("p" plan o "h" hito), t (título), dt (fecha), df (hasta, opcional), hr (hora), lu (lugar), no (nota),
+// w (de quién: "a", "b" o "ab"), os (participa el perro), re ("y" se repite cada año), by/at (quién y cuándo lo anotó),
+// st ("ok" hecho, "n" no se hizo, "x" cancelado), del (eliminado) y log (registro de cambios).
+// Nada se borra de verdad: "eliminar" solo lo oculta, y se puede recuperar desde el historial.
+const isKey = k => /^(19|20|21)\d{2}-\d{2}-\d{2}$/.test(k || "");
+const pAll = () => Object.entries(S.planes || {}).map(([id, x]) => ({ id, ...x })).filter(x => x.t && isKey(x.dt));
+const pEnd = x => isKey(x.df) && x.df > x.dt ? x.df : x.dt;
+const dayDiff = (k1, k2) => { const u = k => { const [y, m, d] = k.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((u(k2) - u(k1)) / 864e5); };
+const leap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+// fecha en que cae un hito anual en el año y (29 de febrero pasa al 28 si el año no es bisiesto)
+const yearly = (x, y) => { const md = x.dt.slice(5); return y + "-" + (md === "02-29" && !leap(y) ? "02-28" : md); };
+const pOn = (x, k) => x.re === "y" ? k >= x.dt && k === yearly(x, +k.slice(0, 4)) : k >= x.dt && k <= pEnd(x);
+function pNext(x){ const t = today();
+  if(x.re === "y"){ if(x.dt >= t) return x.dt; const y = +t.slice(0, 4), k = yearly(x, y); return k >= t ? k : yearly(x, y + 1); }
+  return x.dt >= t ? x.dt : pEnd(x) >= t ? t : null; }
+const pUpcoming = () => pAll().filter(x => !x.del && !x.st).map(x => ({ x, k: pNext(x) })).filter(o => o.k)
+  .sort((p, q) => p.k.localeCompare(q.k) || (p.x.hr || "").localeCompare(q.x.hr || "") || p.x.t.localeCompare(q.x.t));
+const pPend = () => pAll().filter(x => !x.del && !x.st && x.k !== "h" && pEnd(x) < today()).sort((p, q) => q.dt.localeCompare(p.dt));
+const whoName = w => w === "ab" ? "Ambos" : (S.cfg.names[w] || "");
+const whoC = w => w === "a" || w === "b" ? w : "ab";
+const pFilter = x => { const f = S.pv.who; return f === "all" || (f === "os" ? !!x.os : whoC(x.w) === f); };
+const inDays = k => { const n = dayDiff(today(), k); return n === 0 ? "Hoy" : n === 1 ? "Mañana" : n === -1 ? "Ayer" : n > 0 ? `En ${n} días` : `Hace ${-n} días`; };
+const fDay = k => keyDate(k).toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short", ...(k.slice(0, 4) === today().slice(0, 4) ? {} : { year: "numeric" }) }).replace(/\./g, "");
+const fLong = k => keyDate(k).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", ...(k.slice(0, 4) === today().slice(0, 4) ? {} : { year: "numeric" }) });
+const fStamp = ts => typeof ts === "number" ? fDay(dayKey(new Date(ts))) + ", " + hhmm(ts) : "";
+const years = (x, k) => x.re === "y" ? +k.slice(0, 4) - +x.dt.slice(0, 4) : 0;
+const yTxt = n => n > 0 ? `${n} ${n === 1 ? "año" : "años"}` : "";
+const STAR = '<svg viewBox="0 0 24 24" fill="#e39a00" stroke="#e39a00" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg>';
+
+function headerPlanes(){
+  const o = pUpcoming()[0];
+  const box = o ? `<div class="bal"><small>${o.x.k === "h" ? "Próxima fecha importante" : "Próximo plan"}</small><b style="font-size:26px;overflow-wrap:anywhere">${esc(o.x.t)}</b>
+      <small style="margin-top:4px">${esc(inDays(o.k))} · ${esc(fDay(o.k))}${o.x.hr ? " · " + esc(o.x.hr) : ""} · ${esc(whoName(whoC(o.x.w)))}</small></div>`
+    : `<div class="bal ok"><small>Próximo plan</small><b>Nada agendado aún</b><small style="margin-top:4px">Agreguen el primero</small></div>`;
+  $("hdr").innerHTML = `<div class="dnav" style="justify-content:center"><div><b>Planes</b><small>El calendario de los dos</small></div></div>${box}`;
+}
+
+function openPForm(o = {}){
+  S.pf = { open: true, edit: null, k: "p", t: "", dt: S.pv.day || today(), df: "", hr: "", lu: "", no: "", w: "ab", os: false, re: false, ...o };
+  render();
+  setTimeout(() => { const el = $("pform"); if(el) el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); }, 40);
+}
+
+function pFormHTML(){
+  const f = S.pf, n = S.cfg.names, dog = S.cfg.dog || "Osito", isH = f.k === "h";
+  const quick = (isH ? ["Aniversario", "Cumpleaños", "Cumpleaños de " + dog, "Vacuna de " + dog] : ["Salir a comer", "Cine", "Viaje", "Paseo con " + dog, "Veterinario de " + dog, "Familia", "Amigos"])
+    .map(q => `<button type="button" data-pq="${esc(q)}">${esc(q)}</button>`).join("");
+  const sw = (id, on, txt) => `<button type="button" class="sw" id="${id}" role="switch" aria-checked="${!!on}"><span class="cb ${on ? "on" : ""}">${on ? CHECK : ""}</span>${txt}</button>`;
+  const seg = (w, c, t) => `<button type="button" class="${c}" data-pw="${w}" aria-pressed="${f.w === w}">${esc(t)}</button>`;
+  return `<form class="card" id="pform" autocomplete="off"><h2>${f.edit ? "Editar" : "Agregar al calendario"}</h2>
+    <div class="seg" role="group" aria-label="Tipo"><button type="button" data-pk="p" aria-pressed="${!isH}">Plan o actividad</button><button type="button" data-pk="h" aria-pressed="${isH}">Fecha importante</button></div>
+    <label class="f">${isH ? "¿Qué fecha es?" : "¿Cuál es el plan?"}<input type="text" id="pft" maxlength="80" value="${esc(f.t)}" placeholder="${isH ? "Ej: Aniversario" : "Ej: Cena de fin de año"}"></label>
+    <div class="qk">${quick}</div>
+    ${isH ? `<label class="f">Fecha<input type="date" id="pfdt" value="${esc(f.dt)}"></label>${sw("pfre", f.re, "Se repite todos los años")}`
+      : `<div class="two"><label class="f">Fecha<input type="date" id="pfdt" value="${esc(f.dt)}"></label><label class="f">Hora (opcional)<input type="time" id="pfhr" value="${esc(f.hr)}"></label></div>
+        <label class="f">Hasta (solo si dura varios días)<input type="date" id="pfdf" value="${esc(f.df)}"></label>`}
+    <div class="lbl">¿De quién es?</div>
+    <div class="seg" role="group" aria-label="De quién es">${seg("a", "pa", n.a)}${seg("b", "pb", n.b)}${seg("ab", "pab", "Ambos")}</div>
+    ${sw("pfos", f.os, "Participa " + esc(dog))}
+    ${isH ? "" : `<label class="f">Lugar (opcional)<input type="text" id="pflu" maxlength="80" value="${esc(f.lu)}"></label>`}
+    <label class="f">Nota (opcional)<textarea id="pfno" maxlength="500" rows="3">${esc(f.no)}</textarea></label>
+    <div class="row"><button class="btn" type="submit">Guardar</button><button class="btn soft" type="button" id="pcancel">Cancelar</button></div></form>`;
+}
+
+const pState = x => x.del ? ["Eliminado", "no"] : x.st === "ok" ? ["Hecho", "ok"] : x.st === "n" ? ["No se hizo", "no"] : x.st === "x" ? ["Cancelado", "no"] : null;
+
+// sec: en qué lista está la fila; k: fecha con que se muestra
+function pRow(x, k, sec){
+  const key = sec + ":" + x.id, open = S.pv.sel === key, stt = pState(x), end = pEnd(x), y = years(x, k), w = whoC(x.w);
+  const d = keyDate(sec === "prox" && x.re !== "y" ? x.dt : k);
+  const info = [whoName(w) + (x.os ? " + " + (S.cfg.dog || "Osito") : ""), end > x.dt && x.re !== "y" ? `${dayLabel(x.dt)} al ${dayLabel(end)}` : "", x.hr, x.lu, yTxt(y)].filter(Boolean).join(" · ");
+  const past = pEnd(x) < today() && x.re !== "y";
+  const right = stt ? `<span class="ps ${stt[1]}">${stt[0]}</span>`
+    : sec === "hist" ? `<span class="ps">${x.k === "h" ? (x.re === "y" ? "Cada año" : "Hito") : "Por confirmar"}</span>`
+    : `<span class="ps ${!past && dayDiff(today(), k) <= 7 && k >= today() ? "soon" : ""}">${sec === "prox" && x.dt < k && x.re !== "y" ? "En curso" : esc(inDays(k))}</span>`;
+  return `<button class="pr ${x.del || x.st === "x" || x.st === "n" ? "dim" : ""}" data-psel="${esc(key)}" aria-expanded="${open}">
+    <span class="pt ${w}">${d.getDate()}<small>${esc(d.toLocaleDateString("es-CL", { month: "short" }).replace(".", ""))}</small></span>
+    <span class="px"><b>${x.k === "h" ? STAR : ""}${esc(x.t)}</b><small>${esc(info)}</small></span>${right}</button>${open ? pDetail(x) : ""}`;
+}
+
+const ACT = { ed: "Editado", ok: "Marcado como hecho", n: "Marcado como no hecho", x: "Cancelado", re: "Reactivado", del: "Eliminado", rest: "Recuperado" };
+function pDetail(x){
+  const n = S.cfg.names, id = esc(x.id), b = (a, t, cls = "soft") => `<button class="btn ${cls} sm" data-pact="${a}" data-id="${id}">${t}</button>`;
+  const started = x.dt <= today(), over = pEnd(x) < today();
+  const log = Object.entries(x.log || {}).map(([lid, l]) => ({ lid, ...l })).sort((p, q) => (p.at || 0) - (q.at || 0) || p.lid.localeCompare(q.lid));
+  let btns;
+  if(S.pv.cdel === x.id) btns = `<div style="font-weight:700">¿Eliminarlo? Quedará en Historial, en "Eliminados".</div><div class="row">${b("del", "Sí, eliminar", "")}${b("nodel", "No")}</div>`;
+  else if(x.del) btns = `<div class="row">${b("rest", "Recuperar")}</div>`;
+  else btns = `<div class="row">${x.k === "h" ? "" : x.st ? b("re", over ? "Quitar marca" : "Reactivar") : (started ? b("ok", "Lo hicimos", "") : "") + (over ? b("n", "No se hizo") : b("x", "Cancelar plan"))}${b("edit", "Editar")}${b("ask", "Eliminar")}</div>`;
+  return `<div class="gd">${x.no ? `<p>${esc(x.no)}</p>` : ""}
+    <div>${esc(fLong(x.dt))}${pEnd(x) > x.dt && x.re !== "y" ? " al " + esc(fLong(pEnd(x))) : ""}${x.hr ? ", " + esc(x.hr) : ""}${x.re === "y" ? " · se repite todos los años" : ""}</div>
+    ${btns}
+    <ol aria-label="Registro de cambios"><li>Anotado por ${esc(n[x.by] || "—")}${x.at ? " · " + esc(fStamp(x.at)) : ""}</li>
+    ${log.map(l => `<li>${esc(ACT[l.a] || "Cambio")} por ${esc(n[l.by] || "—")} · ${esc(fStamp(l.at))}${l.de ? "<br>" + esc(l.de) : ""}</li>`).join("")}</ol></div>`;
+}
+
+function calHTML(){
+  const v = S.pv, t = today(), ym = v.ym || t.slice(0, 7), first = keyDate(ym + "-01"), y = first.getFullYear(), m = first.getMonth();
+  const lead = (first.getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate(), items = pAll().filter(x => !x.del && pFilter(x)), day = v.day || t;
+  let cells = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map(d => `<span class="wd" aria-hidden="true">${d}</span>`).join("");
+  for(let i = 1; i <= nd; i++){
+    const k = ym + "-" + pad(i), on = items.filter(x => pOn(x, k)).sort((p, q) => (q.k === "h") - (p.k === "h"));
+    const ms = on.slice(0, 3).map(x => x.k === "h" ? STAR : `<i class="mk ${whoC(x.w)} ${x.st === "x" || x.st === "n" ? "off" : ""}"></i>`).join("");
+    cells += `<button type="button" data-pd="${k}" ${i === 1 ? `style="grid-column-start:${lead + 1}"` : ""} class="${on.length ? "has" : ""} ${k === t ? "now" : k < t ? "past" : ""}" aria-pressed="${k === day}" aria-label="${esc(fLong(k))}${on.length ? ", " + on.map(x => esc(x.t)).join(", ") : ""}"><span>${i}</span><span class="ms">${ms}</span></button>`;
+  }
+  const dl = items.filter(x => pOn(x, day)).sort((p, q) => (q.k === "h") - (p.k === "h") || (p.hr || "").localeCompare(q.hr || ""));
+  return `<section class="card"><div class="calh"><h2>${esc(first.toLocaleDateString("es-CL", { month: "long", year: "numeric" }))}</h2>
+      ${ym !== t.slice(0, 7) || day !== t ? `<button class="t" id="pcnow">Hoy</button>` : ""}<button id="pcprev" aria-label="Mes anterior">‹</button><button id="pcnext" aria-label="Mes siguiente">›</button></div>
+    <div class="cal">${cells}</div>
+    <div class="leg"><span><i class="mk a"></i>${esc(S.cfg.names.a)}</span><span><i class="mk b"></i>${esc(S.cfg.names.b)}</span><span><i class="mk ab"></i>Ambos</span><span>${STAR}Fecha importante</span></div>
+    ${day.slice(0, 7) === ym ? `<div class="agd"><h3>${esc(fLong(day))}</h3>${dl.map(x => pRow(x, day, "dia")).join("") || `<p class="muted" style="margin:6px 0 0">Nada para este día.</p>`}
+      <div class="row"><button class="btn soft sm" id="paddday">+ Agregar en este día</button></div></div>` : ""}</section>`;
+}
+
+function histHTML(){
+  const v = S.pv, t = today(), q = v.q.trim().toLowerCase(), plain = z => z.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const list = pAll().filter(pFilter).filter(x => v.hist === "del" ? x.del : !x.del && (x.st || (x.re === "y" ? x.dt < t : pEnd(x) < t)))
+    .filter(x => v.hist === "ok" ? x.st === "ok" : v.hist === "no" ? x.st === "n" || x.st === "x" : v.hist === "h" ? x.k === "h" : true)
+    .filter(x => !q || plain([x.t, x.lu, x.no].filter(Boolean).join(" ").toLowerCase()).includes(plain(q)))
+    .sort((p, r) => r.dt.localeCompare(p.dt) || (r.hr || "").localeCompare(p.hr || ""));
+  let last = "", out = "";
+  list.slice(0, v.show).forEach(x => { const mk = x.dt.slice(0, 7); if(mk !== last){ last = mk; out += `<h3 class="mh">${esc(monthLabel(x.dt))}</h3>`; } out += pRow(x, x.dt, "hist"); });
+  return `<p class="muted" style="font-size:13px;font-weight:700;margin:10px 0 0">${list.length} ${list.length === 1 ? "registro" : "registros"}</p>` +
+    (out || `<p class="muted" style="margin:6px 0 0">${q || v.hist !== "all" || v.who !== "all" ? "Nada con ese filtro." : "Aquí queda guardado todo lo que ya pasó."}</p>`) +
+    (list.length > v.show ? `<div class="row"><button class="btn soft sm" id="pmore">Ver más</button></div>` : "");
+}
+
+function viewPlanes(){
+  const v = S.pv, n = S.cfg.names, up = pUpcoming().filter(o => pFilter(o.x)), pend = pPend().filter(pFilter);
+  const fb = (id, t, m = "") => `<button data-pfw="${id}" aria-pressed="${v.who === id}">${m}${esc(t)}</button>`, hb = (id, t) => `<button data-pfh="${id}" aria-pressed="${v.hist === id}">${t}</button>`;
+  return `${S.pf.open ? pFormHTML() : `<button class="btn" id="popen" style="width:100%;margin-top:14px;min-height:52px;font-size:17px">+ Agregar plan o fecha</button>`}
+  <div class="flt" role="group" aria-label="Filtrar por persona">${fb("all", "Todos")}${fb("a", n.a, '<i class="mk a"></i>')}${fb("b", n.b, '<i class="mk b"></i>')}${fb("ab", "Ambos", '<i class="mk ab"></i>')}${fb("os", S.cfg.dog || "Osito")}</div>
+  ${calHTML()}
+  ${pend.length ? `<section class="card"><h2>¿Lo hicieron?<span class="tag">${pend.length}</span></h2><div style="margin-top:6px">${pend.slice(0, 3).map(x => `<div class="todo"><span class="t"><b>${esc(x.t)}</b><small>${esc(fDay(x.dt))} · ${esc(whoName(whoC(x.w)))}</small></span>
+    <button class="btn sm" data-pact="ok" data-id="${esc(x.id)}">Sí</button><button class="btn soft sm" data-pact="n" data-id="${esc(x.id)}">No</button></div>`).join("")}</div></section>` : ""}
+  <section class="card"><h2>Próximos<span class="tag">${up.length}</span></h2>${up.slice(0, v.upAll ? 999 : 8).map(o => pRow(o.x, o.k, "prox")).join("") || `<p class="muted">No hay nada agendado${v.who === "all" ? "" : " con ese filtro"}.</p>`}
+    ${up.length > 8 && !v.upAll ? `<div class="row"><button class="btn soft sm" id="pupall">Ver los ${up.length}</button></div>` : ""}</section>
+  <section class="card"><h2>Historial</h2>
+    <input type="search" id="pq" aria-label="Buscar en el historial" placeholder="Buscar" value="${esc(v.q)}" style="margin-top:10px">
+    <div class="flt in" role="group" aria-label="Filtrar historial">${hb("all", "Todo")}${hb("ok", "Hechos")}${hb("no", "No hechos")}${hb("h", "Fechas importantes")}${hb("del", "Eliminados")}</div>
+    <div id="phist">${histHTML()}</div></section>`;
+}
+
+// tarjeta resumen en Hoy
+function planesCard(){
+  const up = pUpcoming().slice(0, 3), t = today();
+  const rows = up.map(({ x, k }) => `<div class="todo"><i class="mk ${whoC(x.w)}"></i><span class="t"><b>${esc(x.t)}</b><small>${esc([fDay(k), x.hr, whoName(whoC(x.w)), yTxt(years(x, k))].filter(Boolean).join(" · "))}</small></span><span class="ps ${dayDiff(t, k) <= 7 ? "soon" : ""}">${x.dt < k && x.re !== "y" ? "En curso" : esc(inDays(k))}</span></div>`).join("");
+  return `<section class="card"><h2>Próximos planes</h2>${rows ? `<div style="margin-top:6px">${rows}</div>` : `<p class="muted" style="margin:8px 0 0">No hay nada agendado.</p>`}
+    <div class="row"><button class="btn soft sm" data-go="planes">Ver calendario</button><button class="btn soft sm" id="pnew">+ Agregar</button></div></section>`;
+}
+
+const pLog = (id, a, de) => ({ ["planes/" + id + "/log/" + Date.now().toString(36) + uid(4)]: { a, by: S.me, at: S.store.now(), ...(de ? { de: de.slice(0, 600) } : {}) } });
+function pAct(a, id){
+  const x = (S.planes || {})[id], b = "planes/" + id + "/", v = S.pv, stamp = { [b + "stBy"]: S.me, [b + "stAt"]: S.store.now() }; if(!x) return;
+  if(a === "ask" || a === "nodel"){ v.cdel = a === "ask" ? id : null; return render(); }
+  if(a === "edit") return openPForm({ edit: id, k: x.k === "h" ? "h" : "p", t: x.t, dt: x.dt, df: x.df || "", hr: x.hr || "", lu: x.lu || "", no: x.no || "", w: whoC(x.w), os: !!x.os, re: x.re === "y" });
+  const up = a === "del" ? { [b + "del"]: true } : a === "rest" ? { [b + "del"]: null } : { [b + "st"]: a === "re" ? null : a, ...stamp };
+  S.store.update({ ...up, ...pLog(id, a) }); v.cdel = null;
+  if(a === "del" && S.pf.edit === id) S.pf = { open: false, edit: null };
+  toast({ ok: "¡Quedó en el historial!", n: "Anotado en el historial", x: "Plan cancelado", re: "Listo", del: "Eliminado. Se puede recuperar.", rest: "Recuperado" }[a]); render();
+}
+
+function pSave(){
+  const f = S.pf, isH = f.k === "h", t = f.t.trim(), st = S.store;
+  if(!t) return toast(isH ? "Escribe qué fecha es" : "Escribe cuál es el plan");
+  if(!isKey(f.dt)) return toast("Elige una fecha válida");
+  if(!isH && f.df && (!isKey(f.df) || f.df < f.dt)) return toast("La fecha final va después de la inicial");
+  const rec = { k: f.k, t: t.slice(0, 80), dt: f.dt, df: !isH && f.df > f.dt ? f.df : null, hr: !isH && /^\d{2}:\d{2}/.test(f.hr) ? f.hr.slice(0, 5) : null,
+    lu: isH ? null : f.lu.trim().slice(0, 80) || null, no: f.no.trim().slice(0, 500) || null, w: f.w, os: f.os ? true : null, re: isH && f.re ? "y" : null };
+  const over = pEnd(rec) < today();
+  if(f.edit){
+    const x = S.planes[f.edit]; if(!x) return toast("Ese plan ya no existe");
+    const lab = { k: "Tipo", t: "Nombre", dt: "Fecha", df: "Hasta", hr: "Hora", lu: "Lugar", no: "Nota", w: "De quién", os: S.cfg.dog || "Osito", re: "Repetición" };
+    const show = (q, z) => q === "os" ? (z ? "sí" : "no") : z == null ? "sin dato" : q === "dt" || q === "df" ? fDay(z) : q === "w" ? whoName(z) : q === "k" ? (z === "h" ? "fecha importante" : "plan") : q === "re" ? "cada año" : z;
+    const up = {}, ch = [];
+    for(const q in rec) if((x[q] ?? null) !== rec[q]){ up["planes/" + f.edit + "/" + q] = rec[q]; ch.push(q === "no" ? "Nota modificada" : `${lab[q]}: ${show(q, x[q])} → ${show(q, rec[q])}`); }
+    // si un plan ya cerrado se mueve al futuro, o pasa a ser fecha importante, vuelve a quedar abierto
+    if(x.st && (isH || (!over && rec.dt > today()))) up["planes/" + f.edit + "/st"] = null;
+    if(ch.length) st.update({ ...up, ...pLog(f.edit, "ed", ch.join(" · ")) });
+    toast(ch.length ? "Cambios guardados" : "Sin cambios");
+  } else {
+    for(const q in rec) if(rec[q] === null) delete rec[q];
+    // lo que se anota con fecha ya pasada entra directo al historial como hecho
+    if(over && !isH) Object.assign(rec, { st: "ok", stBy: S.me, stAt: st.now() });
+    st.push("planes", { ...rec, by: S.me, at: st.now() });
+    toast(over ? "Guardado en el historial" : isH ? "Fecha guardada" : "Plan guardado");
+  }
+  S.pf = { open: false, edit: null }; Object.assign(S.pv, { ym: rec.dt.slice(0, 7), day: rec.dt, sel: null, cdel: null }); render();
+}
+
+function wirePHist(){
+  const A = $("app"), v = S.pv;
+  A.querySelectorAll("[data-psel]").forEach(b => b.onclick = () => { v.sel = v.sel === b.dataset.psel ? null : b.dataset.psel; v.cdel = null; render(); });
+  A.querySelectorAll("[data-pact]").forEach(b => b.onclick = () => pAct(b.dataset.pact, b.dataset.id));
+  if($("pmore")) $("pmore").onclick = () => { v.show += 30; render(); };
+}
+function wirePlanes(){
+  const A = $("app"), v = S.pv, f = S.pf, q = s => A.querySelectorAll(s), on = (id, fn) => { if($(id)) $(id).onclick = fn; };
+  const move = n => { const [y, m] = (v.ym || today().slice(0, 7)).split("-").map(Number), d = new Date(y, m - 1 + n, 1), ym = dayKey(d).slice(0, 7);
+    v.ym = ym; v.day = ym === today().slice(0, 7) ? today() : ym + "-01"; v.sel = null; render(); };
+  wirePHist();
+  on("popen", () => openPForm()); on("paddday", () => openPForm({ dt: v.day || today() }));
+  on("pcprev", () => move(-1)); on("pcnext", () => move(1)); on("pcnow", () => { v.ym = v.day = null; v.sel = null; render(); });
+  on("pupall", () => { v.upAll = true; render(); });
+  q("[data-pd]").forEach(b => b.onclick = () => { v.day = b.dataset.pd; v.ym = v.day.slice(0, 7); v.sel = null; render(); });
+  q("[data-pfw]").forEach(b => b.onclick = () => { v.who = b.dataset.pfw; v.sel = null; const x = b.parentNode.scrollLeft; render(); A.querySelector(".flt").scrollLeft = x; });
+  q("[data-pfh]").forEach(b => b.onclick = () => { v.hist = b.dataset.pfh; v.sel = null; v.show = 30; const x = b.parentNode.scrollLeft; render(); A.querySelector(".flt.in").scrollLeft = x; });
+  if($("pq")) $("pq").oninput = e => { v.q = e.target.value; v.show = 30; $("phist").innerHTML = histHTML(); wirePHist(); };
+  if(!$("pform")) return;
+  [["pft", "t"], ["pfdt", "dt"], ["pfdf", "df"], ["pfhr", "hr"], ["pflu", "lu"], ["pfno", "no"]].forEach(([id, k]) => { if($(id)) $(id).oninput = $(id).onchange = e => { f[k] = e.target.value; }; });
+  on("pcancel", () => { S.pf = { open: false, edit: null }; render(); });
+  on("pfre", () => { f.re = !f.re; render(); }); on("pfos", () => { f.os = !f.os; render(); });
+  q("[data-pk]").forEach(b => b.onclick = () => { f.k = b.dataset.pk; if(f.k === "h" && !f.edit) f.re = true; render(); });
+  q("[data-pw]").forEach(b => b.onclick = () => { f.w = b.dataset.pw; render(); });
+  q("[data-pq]").forEach(b => b.onclick = () => { f.t = b.dataset.pq; if(f.t.includes(S.cfg.dog || "Osito")) f.os = true; render(); });
+  $("pform").onsubmit = e => { e.preventDefault(); pSave(); };
+}
+
 function guessIcon(t, p){ const s = t.toLowerCase();
   if(p === "osito") return /com|aliment|agua|plato/.test(s) ? "bowl" : "paw";
   if(/ejerc|correr|gym|gimnasio|camin|yoga|bici|entren/.test(s)) return "run";
@@ -737,7 +989,7 @@ setInterval(() => { const a = document.activeElement;
   if(S.cfg && S.me && S.view === "hoy" && S.termo && S.termo.on && !document.hidden && !(a && a.tagName === "INPUT")) render(); }, 30000);
 
 // al volver a la app después de medianoche, pasar al día nuevo
-document.addEventListener("visibilitychange", () => { if(!document.hidden && S.cfg && S.me && S.view === "hoy" && S.termo && S.termo.on) render();
+document.addEventListener("visibilitychange", () => { if(!document.hidden && S.cfg && S.me && (S.view === "planes" || (S.view === "hoy" && S.termo && S.termo.on))) render();
   if(!document.hidden && S.cfg && S.date !== today() && S.date === addDays(today(), -1)){ S.date = today(); S.wasFull = null; render(); } });
 
 // app instalable (solo fuera de Claude)
